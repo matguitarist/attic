@@ -416,7 +416,7 @@ final class LaunchCoordinator {
             )
             let (configURL, appendConfigURL) = try folder.prepareRetroArchLaunch(
                 for: systemID, controller: controllerSettingsStore.settings, systemSettings: systemSettings,
-                achievements: RetroAchievementsStore.currentAccount,
+                achievements: RetroAchievementsAccount.current,
                 bezel: systemSettings.bezels == false ? nil : Self.fittingBezel(for: game),
                 monitor: CabinetDisplay.retroArchMonitorIndex
             )
@@ -447,7 +447,7 @@ final class LaunchCoordinator {
                     quitCombo: controllerSettingsStore.settings.quitWithSelectStart,
                     buttonMapping: controllerSettingsStore.settings.buttonMapping,
                     systemSettings: systemSettings,
-                    achievements: RetroAchievementsStore.currentAccount
+                    achievements: RetroAchievementsAccount.current
                 )
                 if emulator.id == EmulatorCatalog.dolphin.id {
                     extraArguments = SystemSettingsSupport.dolphinArguments(systemSettings)

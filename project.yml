@@ -27,6 +27,9 @@ packages:
   FileKit:
     url: https://github.com/matguitarist/FileKit
     from: 0.2.0
+  AchievementsKit:
+    url: https://github.com/matguitarist/AchievementsKit
+    from: 0.1.0
   SteamKit:
     url: https://github.com/matguitarist/SteamKit
     from: 0.1.0
@@ -93,4 +96,6 @@ targets:
       - package: DownloadKit
       - package: FileKit
       - package: SteamKit
+      - package: AchievementsKit
+        product: AchievementsKitUI
       - package: Sparkle
