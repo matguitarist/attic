@@ -3,6 +3,23 @@
     <channel>
         <title>Attic</title>
         <item>
+            <title>2.15.2</title>
+            <pubDate>Thu, 10 Dec 2026 07:40:53 -0500</pubDate>
+            <sparkle:version>62</sparkle:version>
+            <sparkle:shortVersionString>2.15.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Safer logins, discs and pictures
+
+- A locked Keychain or a cancelled Keychain prompt no longer erases your ScreenScraper, TheGamesDB, SteamGridDB and EmuMovies logins.
+- After a password change or a revoked token, Attic signs you out of RetroAchievements at launch and Settings asks you to sign in again, so emulators never get a dead token. Offline, you stay signed in.
+- Compressing a disc to CHD, turning a CHD back into its files and preparing a PCSX2x6 disc never leave half a file behind after a failure or a full disk. chdman is also found anywhere in your PATH.
+- A replaced cover or screenshot shows anew at every size.
+- Steam games refresh faster: Steam's libraries are read once per refresh.
+- RetroAchievements sign-in, archives, downloads and the Keychain now come from the shared kits every app uses; you stay signed in.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/attic/releases/download/v2.15.2/Attic-2.15.2.zip" length="25962920" type="application/octet-stream" sparkle:edSignature="Rbx//lAor2kwhUAQRqCfWQrS2k2MeBamx9eI6p+bmks6PXKjlFNN8quPMQT8CR/NYZgoKlgblEKzJ8dGXrlVAA=="/>
+        </item>
+        <item>
             <title>2.15.1</title>
             <pubDate>Wed, 25 Nov 2026 18:59:13 -0500</pubDate>
             <sparkle:version>61</sparkle:version>
