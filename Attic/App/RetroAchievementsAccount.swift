@@ -13,11 +13,23 @@ enum RetroAchievementsAccount {
         if let account = storage.account { return account }
         // A token saved under the app's old name (RomsBox) moves to Attic's own item once.
         guard let username = UserDefaults.standard.string(forKey: storage.usernameKey),
-              KeychainStore(service: keychainService).read(account: username) != nil else { return nil }
+              (try? KeychainStore(service: keychainService).read(account: username)) != nil else { return nil }
         return storage.account
     }
 
-    @MainActor static func makeStore() -> AchievementsAccountStore {
+    /// The one store the app and Settings share.
+    @MainActor static let shared = makeStore()
+
+    /// At launch: a token retroachievements.org no longer accepts (a
+    /// changed password, a revoked token) signs out, so emulators aren't
+    /// handed it and Settings asks to sign in again. Offline keeps it.
+    @MainActor static func checkSignIn() async {
+        if case .rejected? = await shared.checkSignIn() {
+            AppLog.post(.info, "RetroAchievements no longer accepts the saved sign-in: signed out.")
+        }
+    }
+
+    @MainActor private static func makeStore() -> AchievementsAccountStore {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1"
         _ = current
         return AchievementsAccountStore(

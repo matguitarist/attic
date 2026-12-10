@@ -71,6 +71,7 @@ struct AtticApp: App {
         _retroArchSettingsStore = State(initialValue: retroArchSettingsStore)
         _emulatorSetupCoordinator = State(initialValue: emulatorSetupCoordinator)
         // Not tied to a window: the app can launch with none open.
+        Task { @MainActor in await RetroAchievementsAccount.checkSignIn() }
         Task { @MainActor in
             await emulatorSetupCoordinator.refreshCoreCatalogIfStale(retroArchStore: retroArchSettingsStore)
             await emulatorSetupCoordinator.checkForCoreUpdatesIfDue(retroArchStore: retroArchSettingsStore)

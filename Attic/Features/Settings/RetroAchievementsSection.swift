@@ -4,7 +4,7 @@ import SwiftUI
 /// Settings › Emulators › RetroAchievements: signing in once, for every
 /// game Attic launches in RetroArch, DuckStation or PCSX2.
 struct RetroAchievementsSection: View {
-    @State private var store = RetroAchievementsAccount.makeStore()
+    @State private var store = RetroAchievementsAccount.shared
 
     var body: some View {
         AchievementsSignInSection(store: store, showsHardcore: true) {
