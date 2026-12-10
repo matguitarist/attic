@@ -149,8 +149,11 @@ final class LaunchBoxStore {
 
     /// Only the files the index is made from.
     nonisolated private static func unzip(_ zip: URL, into folder: URL) async throws {
+        // Its directory read once for the three files.
+        let opened = try? Zip.open(zip)
         for name in ["Metadata.xml", "Files.xml", "Mame.xml"] {
-            try? await Zip.extract(name, from: zip, to: folder.appending(path: name))
+            guard let entry = opened?.entry(named: name) else { continue }
+            try? await opened?.extract(entry, to: folder.appending(path: name))
         }
         guard FileManager.default.fileExists(atPath: folder.appending(path: "Metadata.xml").path) else {
             throw LaunchBoxIndexError.unreadable("Metadata.zip")
