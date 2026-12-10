@@ -33,7 +33,12 @@ public enum SteamLibrary {
 
     /// Every fully installed game with a Mac app, by title.
     public static func installedGames(steamFolder: URL = defaultSteamFolder) -> [InstalledGame] {
-        Steam(root: steamFolder).games().filter { $0.macApp() != nil }
+        installedGames(in: Steam(root: steamFolder).scan())
+    }
+
+    /// The games of one read of Steam's libraries and manifests.
+    static func installedGames(in scan: SteamScan) -> [InstalledGame] {
+        scan.games.filter { $0.macApp() != nil }
             .map { InstalledGame(appID: $0.id, title: $0.name, folder: $0.folder) }
     }
 
@@ -50,8 +55,10 @@ public enum SteamLibrary {
 
     /// The installed game a `.steam` file names, if it's still installed.
     public static func installedGame(shortcut: URL, steamFolder: URL = defaultSteamFolder) -> InstalledGame? {
-        guard let appID = appID(shortcut: shortcut) else { return nil }
-        return installedGames(steamFolder: steamFolder).first { $0.appID == appID }
+        guard let appID = appID(shortcut: shortcut),
+              let app = Steam(root: steamFolder).scan().app(id: appID),
+              app.isFullyInstalled, !app.isSteamTool, app.macApp() != nil else { return nil }
+        return InstalledGame(appID: app.id, title: app.name, folder: app.folder)
     }
 
     /// Brings the ROMs folder's `steam` folder in line with what's
@@ -68,9 +75,12 @@ public enum SteamLibrary {
         guard let folder = romsRoots.map({ $0.appending(path: "steam", directoryHint: .isDirectory) })
             .first(where: { fileManager.fileExists(atPath: $0.path) }),
               steam.isInstalled else { return (0, 0) }
-        let games = installedGames(steamFolder: steamFolder)
+        // Libraries and manifests read once for the whole folder.
+        let scan = steam.scan()
+        let games = installedGames(in: scan)
         let installed = Set(games.map(\.appID))
-        let unreachable = Set(steam.libraries().filter { !$0.isReachable }.flatMap(\.apps.keys))
+        let connected = Set(scan.connectedLibraries.map(\.folder))
+        let unreachable = Set(scan.libraries.filter { !connected.contains($0.folder) }.flatMap(\.apps.keys))
 
         let existing = ((try? fileManager.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [])
             .filter { $0.pathExtension.lowercased() == shortcutExtension }
