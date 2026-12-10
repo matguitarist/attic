@@ -6,6 +6,7 @@ import AtticModels
 import AtticPersistence
 import AtticEmulation
 import AtticLibraryScanning
+import ArchiveKit
 import ProcessKit
 import SteamKit
 
@@ -108,7 +109,7 @@ final class LaunchCoordinator {
                 AppLog.post(.info, "Converting “\(game.title)”'s disc for PCSX2x6.")
             }
             Task {
-                let chdman = CHDConversion.findCHDMan()
+                let chdman = CHD.findCHDMan()
                 let result = await Task.detached(priority: .userInitiated) {
                     Result { try folder.preparePCSX2x6Game(romURL: romURL, chdman: chdman) }
                 }.value

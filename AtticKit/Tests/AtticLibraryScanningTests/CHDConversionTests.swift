@@ -1,4 +1,5 @@
 import Foundation
+import ArchiveKit
 import Testing
 @testable import AtticLibraryScanning
 @testable import AtticModels
@@ -90,14 +91,14 @@ struct CHDConversionTests {
     }
 
     @Test func readsTheHeader() throws {
-        let cd = try #require(CHDHeader.read(try fakeCHD("a.chd", tags: ["CHT2", "CHT2", "CHT2"])))
+        let cd = try #require(CHD.header(try fakeCHD("a.chd", tags: ["CHT2", "CHT2", "CHT2"])))
         #expect(cd.kind == .cd && cd.tracks == 3 && cd.logicalBytes == 700_000_000)
         #expect(cd.codecs == ["cdlz", "cdzl", "cdfl"])
         #expect(cd.sha1 == String(repeating: "ab", count: 20))
-        #expect(CHDHeader.read(try fakeCHD("b.chd", tags: ["CHGD", "CHGD"]))?.kind == .gdrom)
-        let dvd = CHDHeader.read(try fakeCHD("c.chd", tags: ["DVD "]))
+        #expect(CHD.header(try fakeCHD("b.chd", tags: ["CHGD", "CHGD"]))?.kind == .gdrom)
+        let dvd = CHD.header(try fakeCHD("c.chd", tags: ["DVD "]))
         #expect(dvd?.kind == .dvd && dvd?.tracks == nil)
-        #expect(CHDHeader.read(try touch("d.chd", "not a chd at all, not at all, no")) == nil)
+        #expect(CHD.header(try touch("d.chd", "not a chd at all, not at all, no")) == nil)
     }
 
     @Test func pspDiscsBecomeCHDsWithSmallHunks() throws {

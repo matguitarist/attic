@@ -1,4 +1,5 @@
 import Foundation
+import ArchiveKit
 import ProcessKit
 import AtticModels
 import AtticLibraryScanning
@@ -154,7 +155,7 @@ extension ArcadeVerifier {
         var chds: [String: URL] = [:]
         if let enumerator = manager.enumerator(at: folder, includingPropertiesForKeys: nil, options: .skipsHiddenFiles) {
             for case let url as URL in enumerator where url.pathExtension.lowercased() == "chd" {
-                if let sha1 = CHDHeader.read(url)?.sha1.lowercased(), chds[sha1] == nil { chds[sha1] = url }
+                if let sha1 = CHD.header(url)?.sha1.lowercased(), chds[sha1] == nil { chds[sha1] = url }
             }
         }
         var claimed: Swift.Set<URL> = []
@@ -164,7 +165,7 @@ extension ArcadeVerifier {
             for disk in machine.disks {
                 let sha1 = disk.sha1.lowercased()
                 let placed = folders.map { folder.appending(path: $0).appending(path: disk.name + ".chd") }
-                if placed.contains(where: { CHDHeader.read($0)?.sha1.lowercased() == sha1 }) { continue }
+                if placed.contains(where: { CHD.header($0)?.sha1.lowercased() == sha1 }) { continue }
                 guard let found = chds[sha1], !claimed.contains(found) else { continue }
                 let target = folder.appending(path: name).appending(path: disk.name + ".chd")
                 // Already where another set of the folder needs it: left there.
@@ -192,7 +193,7 @@ extension ArcadeVerifier {
     /// Moves a disc image into its set's folder, once its SHA-1 still
     /// matches.
     public static func move(_ move: DiscMove) throws {
-        guard CHDHeader.read(move.from)?.sha1.lowercased() == move.sha1 else { throw RebuildError.unreadable(move.from.lastPathComponent) }
+        guard CHD.header(move.from)?.sha1.lowercased() == move.sha1 else { throw RebuildError.unreadable(move.from.lastPathComponent) }
         let manager = FileManager.default
         try manager.createDirectory(at: move.to.deletingLastPathComponent(), withIntermediateDirectories: true)
         try manager.moveItem(at: move.from, to: move.to)

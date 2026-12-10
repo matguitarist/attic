@@ -1,11 +1,12 @@
 import Foundation
-import ProcessKit
+import ArchiveKit
 import AtticModels
 
 /// Disc games as CHD: one compressed, lossless file per disc instead of a
 /// .cue with its .bin tracks (or a .gdi, or an .iso), made with MAME's
-/// `chdman`, checked, and only then put in place of the originals. And
-/// back, for an emulator that wants the original files.
+/// `chdman` through ArchiveKit's `CHD`, checked, and only then put in
+/// place of the originals. And back, for an emulator that wants the
+/// original files. Which discs, playlists and gamelists stay Attic's.
 public enum CHDConversion {
     /// Systems whose emulators all read CHD.
     public static let systems: Set<CanonicalSystemID> = [
@@ -65,7 +66,7 @@ public enum CHDConversion {
     /// be turned back into their original kind of files.
     public static func chds(forGame url: URL) -> [URL] {
         discs(ofGame: url).filter { disc in
-            guard disc.pathExtension.lowercased() == "chd", let header = CHDHeader.read(disc),
+            guard disc.pathExtension.lowercased() == "chd", let header = CHD.header(disc),
                   let output = extractedFile(for: disc, kind: header.kind) else { return false }
             return !FileManager.default.fileExists(atPath: output.path)
         }
@@ -80,15 +81,10 @@ public enum CHDConversion {
         }
     }
 
-    /// The .cue, .gdi or .iso a CHD turns back into.
-    static func extractedFile(for chd: URL, kind: CHDHeader.Kind) -> URL? {
-        let stem = chd.deletingPathExtension()
-        switch kind {
-        case .cd: return stem.appendingPathExtension("cue")
-        case .gdrom: return stem.appendingPathExtension("gdi")
-        case .dvd: return stem.appendingPathExtension("iso")
-        case .hardDisk, .other: return nil
-        }
+    /// The .cue, .gdi or .iso a CHD turns back into: discs only, never a
+    /// hard disk.
+    static func extractedFile(for chd: URL, kind: CHD.Kind) -> URL? {
+        kind == .hardDisk ? nil : CHD.extractedFile(for: chd, kind: kind)
     }
 
     /// The track files a .cue or .gdi names, beside it.
@@ -102,30 +98,18 @@ public enum CHDConversion {
         }
     }
 
-    /// Where `chdman` is: Homebrew's `rom-tools` (built from MAME's own
-    /// source) puts it in its bin folder.
-    public static func findCHDMan() -> URL? {
-        ["/opt/homebrew/bin/chdman", "/usr/local/bin/chdman"].map(URL.init(fileURLWithPath:))
-            .first { FileManager.default.isExecutableFile(atPath: $0.path) }
-    }
-
     /// Makes the CHD, verifies it, then moves the originals to the Trash
     /// and points playlists naming the old file at the new one. A CHD
     /// that fails is removed and the originals stay.
     @discardableResult
     public static func convert(_ candidate: Candidate, chdman: URL) -> Bool {
-        let fileManager = FileManager.default
-        let partial = candidate.destination.deletingLastPathComponent()
-            .appending(path: ".\(candidate.destination.lastPathComponent).partial")
-        try? fileManager.removeItem(at: partial)
-        let command = candidate.isDVD ? "createdvd" : "createcd"
-        let hunk = candidate.hunkBytes.map { ["-hs", String($0)] } ?? []
-        guard run(chdman, [command, "-i", candidate.source.path, "-o", partial.path] + hunk),
-              run(chdman, ["verify", "-i", partial.path]),
-              (try? fileManager.moveItem(at: partial, to: candidate.destination)) != nil else {
-            try? fileManager.removeItem(at: partial)
+        do {
+            try CHD.createSync(from: candidate.source, to: candidate.destination, kind: candidate.isDVD ? .dvd : .cd,
+                               hunkBytes: candidate.hunkBytes, chdman: chdman)
+        } catch {
             return false
         }
+        let fileManager = FileManager.default
         for file in candidate.files {
             try? fileManager.trashItem(at: file, resultingItemURL: nil)
         }
@@ -140,29 +124,12 @@ public enum CHDConversion {
     @discardableResult
     public static func extract(_ chd: URL, chdman: URL) -> Bool {
         let fileManager = FileManager.default
-        guard let header = CHDHeader.read(chd), let output = extractedFile(for: chd, kind: header.kind),
-              !fileManager.fileExists(atPath: output.path) else { return false }
+        guard let header = CHD.header(chd), let output = extractedFile(for: chd, kind: header.kind),
+              !fileManager.fileExists(atPath: output.path),
+              (try? CHD.extractSync(chd, to: output, chdman: chdman)) != nil else { return false }
         let folder = chd.deletingLastPathComponent()
-        var arguments = [header.kind == .dvd ? "extractdvd" : "extractcd", "-i", chd.lastPathComponent, "-o", output.lastPathComponent]
-        if header.kind == .cd {
-            arguments += ["-ob", output.deletingPathExtension().appendingPathExtension("bin").lastPathComponent]
-        }
-        let ran = run(chdman, arguments, in: folder)
-        let written = [output] + (header.kind == .dvd ? [] : tracks(of: output))
-        guard ran, written.allSatisfy({ fileManager.fileExists(atPath: $0.path) }) else {
-            for file in written { try? fileManager.removeItem(at: file) }
-            if header.kind == .cd {
-                try? fileManager.removeItem(at: output.deletingPathExtension().appendingPathExtension("bin"))
-            }
-            return false
-        }
         try? fileManager.trashItem(at: chd, resultingItemURL: nil)
         ReplacedGameFile.repoint(in: folder, from: chd.lastPathComponent, to: output.lastPathComponent)
         return true
-    }
-
-    private static func run(_ executable: URL, _ arguments: [String], in folder: URL? = nil) -> Bool {
-        let output = try? Shell.runSync(executable.path, arguments, options: Shell.Options(directory: folder, stdout: .discard, stderr: .discard))
-        return output?.succeeded == true
     }
 }

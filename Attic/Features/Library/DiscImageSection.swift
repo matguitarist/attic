@@ -2,6 +2,7 @@ import SwiftUI
 import AtticModels
 import AtticPersistence
 import AtticLibraryScanning
+import ArchiveKit
 
 /// A disc game's files: their format and size and, for a CHD, how much it
 /// saved and its SHA-1; with the conversion to CHD or back.
@@ -67,7 +68,7 @@ struct DiscImageSection: View {
 /// What a disc game's files are.
 struct DiscDetails {
     var format: String
-    var kind: CHDHeader.Kind?
+    var kind: CHD.Kind?
     var discs = 1
     var tracks: Int?
     var bytes: Int64 = 0
@@ -95,7 +96,7 @@ struct DiscDetails {
         }
         switch ext {
         case "chd":
-            guard let header = CHDHeader.read(url) else { return nil }
+            guard let header = CHD.header(url) else { return nil }
             format = "CHD"
             kind = header.kind
             tracks = header.tracks

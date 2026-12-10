@@ -154,6 +154,7 @@ struct ArcadeVerifierTests {
         // A CHD v5 header, with the disc's SHA-1 at byte 84.
         var header = Data("MComprHD".utf8) + Data([0, 0, 0, 124, 0, 0, 0, 5]) + Data(count: 68)
         header += Data(repeating: 0xab, count: 20) + Data(count: 20)
+        header.replaceSubrange(56..<64, with: Self.hunkAndUnitBytes)
         let folder = roms.appending(path: "gdgame", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try header.write(to: folder.appending(path: "gdl-0001.chd"))
@@ -164,12 +165,16 @@ struct ArcadeVerifierTests {
         #expect(verifier.check(roms.appending(path: "gdgame.zip"), preferring: .mame, biosDirectory: bios)?.verdict == .differs)
     }
 
+    /// A CD's 19,584-byte hunks of 2,448-byte units: a header without them isn't a CHD.
+    static let hunkAndUnitBytes = Data([0, 0, 0x4C, 0x80, 0, 0, 0x09, 0x90])
+
     @Test func aLooseDiscImageGoesIntoItsSetsFolder() throws {
         try writeMAMEList()
         try zip(roms.appending(path: "gdgame.zip"), ["pic.pic": chip(4)])
         // The right disc, by its SHA-1, under any name beside the zips.
         var header = Data("MComprHD".utf8) + Data([0, 0, 0, 124, 0, 0, 0, 5]) + Data(count: 68)
         header += Data(repeating: 0xab, count: 20) + Data(count: 20)
+        header.replaceSubrange(56..<64, with: Self.hunkAndUnitBytes)
         try header.write(to: roms.appending(path: "gdl-0001.chd"))
         let verifier = load(["gdgame"])
         let plan = verifier.rebuildPlan(folder: roms, preferring: .mame)

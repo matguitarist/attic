@@ -2,6 +2,7 @@ import SwiftUI
 import AtticModels
 import AtticPersistence
 import AtticLibraryScanning
+import ArchiveKit
 import AtticEmulation
 import ProcessKit
 import DownloadKit
@@ -58,7 +59,7 @@ final class ToolsCoordinator {
         let message: String
     }
     var outcome: Outcome?
-    private(set) var chdman = CHDConversion.findCHDMan()
+    private(set) var chdman = CHD.findCHDMan()
     private(set) var isInstallingCHDMan = false
     var chdmanError: String?
 
@@ -573,7 +574,7 @@ final class ToolsCoordinator {
     }
 
     func refreshCHDMan() {
-        chdman = CHDConversion.findCHDMan()
+        chdman = CHD.findCHDMan()
     }
 
     func installCHDMan() async {

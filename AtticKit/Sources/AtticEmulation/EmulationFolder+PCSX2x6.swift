@@ -1,4 +1,5 @@
 import Foundation
+import ArchiveKit
 import AtticModels
 import AtticLibraryScanning
 
@@ -51,7 +52,7 @@ extension EmulationFolder {
     /// a few minutes: the caller says so before calling `preparePCSX2x6Game`.
     public func pcsx2x6NeedsConversion(romURL: URL) -> Bool {
         let set = romURL.deletingPathExtension().lastPathComponent.lowercased()
-        guard let media = Namco2x6.media(forSet: romURL), CHDHeader.read(media)?.kind == .hardDisk,
+        guard let media = Namco2x6.media(forSet: romURL), CHD.header(media)?.kind == .hardDisk,
               let game = Namco2x6.game(forSet: romURL),
               let template = try? String(contentsOf: pcsx2x6Template.appending(path: "\(game.gameID).acgame"), encoding: .utf8),
               IniFile(contents: template).value(section: "data", key: "media")?.uppercased() != "HDD" else { return false }
@@ -98,7 +99,7 @@ extension EmulationFolder {
         guard let source = Namco2x6.media(forSet: romURL) else { throw PCSX2x6Error.noMedia(set) }
         let mediaType = template.value(section: "data", key: "media")?.uppercased() ?? "DVD"
         let media: URL
-        if CHDHeader.read(source)?.kind == .hardDisk, mediaType != "HDD" {
+        if CHD.header(source)?.kind == .hardDisk, mediaType != "HDD" {
             media = pcsx2x6ConvertedMedia(forSet: set)
             if !fileManager.fileExists(atPath: media.path) {
                 guard let chdman else { throw PCSX2x6Error.needsCHDMan }
@@ -181,17 +182,14 @@ extension EmulationFolder {
     /// MAME's hard disk CHD of a disc, as a DVD CHD: the image is taken
     /// out, then packed again. The temporary image goes beside the result.
     private func convertToDVD(_ source: URL, to destination: URL, chdman: URL, set: String) throws {
-        let image = destination.deletingLastPathComponent().appending(path: ".\(set).iso")
-        let partial = destination.deletingLastPathComponent().appending(path: ".\(set).partial.chd")
-        defer {
-            try? FileManager.default.removeItem(at: image)
-            try? FileManager.default.removeItem(at: partial)
-        }
-        for file in [image, partial] { try? FileManager.default.removeItem(at: file) }
-        guard Namco2x6.run(chdman.path, ["extracthd", "-i", source.path, "-o", image.path]) != nil,
-              Namco2x6.run(chdman.path, ["createdvd", "-i", image.path, "-o", partial.path]) != nil else {
+        let image = destination.deletingLastPathComponent().appending(path: ".\(set).img")
+        defer { try? FileManager.default.removeItem(at: image) }
+        do {
+            // Both written beside their target and moved in when whole; the DVD is verified first.
+            try CHD.extractSync(source, to: image, chdman: chdman, replacing: true)
+            try CHD.createSync(from: image, to: destination, kind: .dvd, chdman: chdman)
+        } catch {
             throw PCSX2x6Error.conversionFailed(set)
         }
-        try FileManager.default.moveItem(at: partial, to: destination)
     }
 }

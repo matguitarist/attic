@@ -1,4 +1,5 @@
 import Foundation
+import ArchiveKit
 import ProcessKit
 import AtticModels
 import AtticLibraryScanning
@@ -153,7 +154,7 @@ public struct ArcadeVerifier: Sendable {
                 problems.missingDisks.append(.init(name: disk.name + ".chd", expected: disk.sha1.lowercased()))
                 continue
             }
-            if let header = CHDHeader.read(chd), header.sha1.lowercased() != disk.sha1.lowercased() {
+            if let header = CHD.header(chd), header.sha1.lowercased() != disk.sha1.lowercased() {
                 problems.otherVersionDisks.append(.init(name: disk.name + ".chd", expected: disk.sha1.lowercased(), found: header.sha1.lowercased()))
             }
         }
