@@ -16,9 +16,7 @@ final class SteamGridDBCredentialsStore {
     }
 
     private func persist() {
-        var vault = vaultStore.load()
-        vault.steamGridDBApiKey = apiKey
-        vaultStore.save(vault)
+        vaultStore.update { $0.steamGridDBApiKey = apiKey }
     }
 
     var trimmedKey: String? {

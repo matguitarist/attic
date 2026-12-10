@@ -6,7 +6,10 @@ import FileKit
 /// (`KeychainStore(keychain: .inMemory(service:))`) instead of touching
 /// the real login keychain.
 protocol KeychainStoring {
-    func read(account: String) -> String?
+    /// The secret, or nil when none is saved. Throws when the Keychain
+    /// can't be read now (locked, a prompt cancelled): never read that as
+    /// "no secret", or the app would save over or forget the real one.
+    func read(account: String) throws -> String?
     func write(account: String, value: String)
     func delete(account: String)
 }
@@ -31,8 +34,8 @@ struct KeychainStore: KeychainStoring {
         self.keychain = keychain
     }
 
-    func read(account: String) -> String? {
-        if let value = keychain.string(for: account) { return value }
+    func read(account: String) throws -> String? {
+        if let value = try keychain.readString(for: account) { return value }
         // Saved by the app under its old name (RomsBox): macOS asks once
         // whether Attic may read it, then it moves to Attic's own item.
         // Only ever tried once per item, so a "Deny" isn't asked again.
@@ -40,7 +43,7 @@ struct KeychainStore: KeychainStoring {
         guard !UserDefaults.standard.bool(forKey: triedKey) else { return nil }
         UserDefaults.standard.set(true, forKey: triedKey)
         guard (try? keychain.adopt(account, from: Keychain(service: LegacyRomsBoxMigration.legacyKeychainService))) == true else { return nil }
-        return keychain.string(for: account)
+        return try keychain.readString(for: account)
     }
 
     func write(account: String, value: String) {

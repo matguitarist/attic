@@ -18,9 +18,7 @@ final class TheGamesDBCredentialsStore {
     }
 
     private func persist() {
-        var vault = vaultStore.load()
-        vault.theGamesDBApiKey = apiKey
-        vaultStore.save(vault)
+        vaultStore.update { $0.theGamesDBApiKey = apiKey }
     }
 
     var credentials: TheGamesDBCredentials {

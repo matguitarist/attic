@@ -63,8 +63,32 @@ final class ScraperCredentialsVaultStore {
         self.keychain = keychain
     }
 
+    /// The saved credentials, or empty ones when the Keychain can't be
+    /// read now.
     func load() -> ScraperCredentialsVault {
-        if let raw = keychain.read(account: Self.account),
+        read() ?? ScraperCredentialsVault()
+    }
+
+    /// Changes the saved credentials, re-read first so one store's save
+    /// keeps the others' fields. Nothing is written while the Keychain
+    /// can't be read (locked, its prompt cancelled): saving then would
+    /// replace every credential with the one just changed.
+    func update(_ change: (inout ScraperCredentialsVault) -> Void) {
+        guard var vault = read() else { return }
+        change(&vault)
+        save(vault)
+    }
+
+    /// nil when the Keychain can't be read now; a missing or unreadable
+    /// item is migrated from the old per-field accounts once.
+    private func read() -> ScraperCredentialsVault? {
+        let raw: String?
+        do {
+            raw = try keychain.read(account: Self.account)
+        } catch {
+            return nil
+        }
+        if let raw,
            let data = raw.data(using: .utf8),
            let vault = try? JSONDecoder().decode(ScraperCredentialsVault.self, from: data) {
             return vault
@@ -75,8 +99,8 @@ final class ScraperCredentialsVaultStore {
         // once per process; if there's nothing to migrate this just saves
         // an empty vault and behaves like a fresh install from then on.
         if !didAttemptMigration {
+            guard let migrated = migrateFromLegacyAccounts() else { return nil }
             didAttemptMigration = true
-            let migrated = migrateFromLegacyAccounts()
             save(migrated)
             return migrated
         }
@@ -89,13 +113,18 @@ final class ScraperCredentialsVaultStore {
         keychain.write(account: Self.account, value: raw)
     }
 
-    private func migrateFromLegacyAccounts() -> ScraperCredentialsVault {
+    /// nil when an old account can't be read now.
+    private func migrateFromLegacyAccounts() -> ScraperCredentialsVault? {
         var vault = ScraperCredentialsVault()
-        vault.screenScraperDevID = keychain.read(account: Self.legacyDevIDAccount) ?? ""
-        vault.screenScraperDevPassword = keychain.read(account: Self.legacyDevPasswordAccount) ?? ""
-        vault.screenScraperUserID = keychain.read(account: Self.legacyUserIDAccount) ?? ""
-        vault.screenScraperUserPassword = keychain.read(account: Self.legacyUserPasswordAccount) ?? ""
-        vault.theGamesDBApiKey = keychain.read(account: Self.legacyTheGamesDBApiKeyAccount) ?? ""
+        do {
+            vault.screenScraperDevID = try keychain.read(account: Self.legacyDevIDAccount) ?? ""
+            vault.screenScraperDevPassword = try keychain.read(account: Self.legacyDevPasswordAccount) ?? ""
+            vault.screenScraperUserID = try keychain.read(account: Self.legacyUserIDAccount) ?? ""
+            vault.screenScraperUserPassword = try keychain.read(account: Self.legacyUserPasswordAccount) ?? ""
+            vault.theGamesDBApiKey = try keychain.read(account: Self.legacyTheGamesDBApiKeyAccount) ?? ""
+        } catch {
+            return nil
+        }
 
         if !vault.isEmpty {
             keychain.delete(account: Self.legacyDevIDAccount)

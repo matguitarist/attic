@@ -25,10 +25,10 @@ final class EmuMoviesCredentialsStore {
     }
 
     private func persist() {
-        var vault = vaultStore.load()
-        vault.emuMoviesUsername = username
-        vault.emuMoviesPassword = password
-        vaultStore.save(vault)
+        vaultStore.update { vault in
+            vault.emuMoviesUsername = username
+            vault.emuMoviesPassword = password
+        }
     }
 
     /// The server with this login, when there's one.

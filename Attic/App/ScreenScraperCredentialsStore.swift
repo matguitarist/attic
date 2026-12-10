@@ -27,12 +27,12 @@ final class ScreenScraperCredentialsStore {
     }
 
     private func persist() {
-        var vault = vaultStore.load()
-        vault.screenScraperDevID = devID
-        vault.screenScraperDevPassword = devPassword
-        vault.screenScraperUserID = userID
-        vault.screenScraperUserPassword = userPassword
-        vaultStore.save(vault)
+        vaultStore.update { vault in
+            vault.screenScraperDevID = devID
+            vault.screenScraperDevPassword = devPassword
+            vault.screenScraperUserID = userID
+            vault.screenScraperUserPassword = userPassword
+        }
     }
 
     var credentials: ScreenScraperCredentials {
