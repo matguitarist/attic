@@ -3,6 +3,22 @@
     <channel>
         <title>Attic</title>
         <item>
+            <title>2.16.0</title>
+            <pubDate>Fri, 11 Dec 2026 17:20:49 -0500</pubDate>
+            <sparkle:version>63</sparkle:version>
+            <sparkle:shortVersionString>2.16.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## New systems from Batocera v44 and RetroBat v8.4
+
+- Added 8 hardware systems with native Apple Silicon RetroArch cores: GameTank, Bandai Playdia, Enterprise 64/128, Videoton TVC, Commander X16, DICE, Sega Dreamcast VMU and Pong.
+- Added 4 MAME-driven systems: RCA Studio II, Amstrad PCW (`pcw` and `amstradpcw`), GamePark GP32 and Plug & Play TV Games.
+- Added 5 standalone and laserdisc systems: Pioneer LaserActive (ares), Nokia N-Gage (EKA2L1), Zelda Classic (ZQuest Classic), Visual Pinball X and Daphne (DirkSimple).
+- Added 9 game engines and ports: Quake II, Quake III, EDuke32, MrBoom, Super Mario War, xrick, BennuGD, Flash (Ruffle) and LÖVE.
+- Updated existing systems: DOOM now recognizes `uzdoom` and `gzdoom` folders and offers UZDoom alongside PrBoom; Sony ZN-1/ZN-2 recognizes `psxarcade`, `zn1` and `zn2`; Amiga, CD32 and CDTV add Amiberry alongside PUAE.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/attic/releases/download/v2.16.0/Attic-2.16.0.zip" length="25999555" type="application/octet-stream" sparkle:edSignature="WA7rnastt6j7ONpcj7gEWZQTk0QyUkLefurE0l6fdqxZms5Cwt/zeKIFSS43h+7IQudx9OkeFCS28q2h6+cODQ=="/>
+        </item>
+        <item>
             <title>2.15.2</title>
             <pubDate>Thu, 10 Dec 2026 07:40:53 -0500</pubDate>
             <sparkle:version>62</sparkle:version>
