@@ -599,7 +599,97 @@ public enum EmulatorCatalog {
         BIOSRequirement("mame/bios/jvs13551.zip", required: false, note: "I/O board program; without it Odin imitates the board")
     ]
 
-    public static let standaloneEmulators: [StandaloneEmulator] = [duckStation, dolphin, xemu, xemuChihiro, macXenos, devilutionX, rpcs3, pcsx2, pcsx2x6, vita3K, shadPS4, keisho, odin, ryujinx]
+    public static let ares = StandaloneEmulator(
+        id: "ares",
+        name: "ares",
+        summary: String(localized: "Multi-system emulator with Pioneer LaserActive support, native on Apple Silicon.", bundle: .module),
+        appBundleName: "ares.app",
+        executableRelativePath: "Contents/MacOS/ares",
+        argumentTemplate: "--fullscreen {romPath}",
+        downloadURL: URL(string: "https://api.github.com/repos/ares-emulator/ares/releases/latest")!,
+        archive: .githubRelease(assetSuffix: "-macos-universal.zip"),
+        homepageURL: URL(string: "https://ares-emu.net")!,
+        license: "ISC",
+        systems: [.laseractive],
+        portableHome: nil
+    )
+
+    public static let eka2l1 = StandaloneEmulator(
+        id: "eka2l1",
+        name: "EKA2L1",
+        summary: String(localized: "The Symbian OS and Nokia N-Gage emulator, native on Apple Silicon.", bundle: .module),
+        appBundleName: "eka2l1.app",
+        executableRelativePath: "Contents/MacOS/eka2l1",
+        argumentTemplate: "--fullscreen {romPath}",
+        downloadURL: URL(string: "https://api.github.com/repos/EKA2L1/EKA2L1/releases/tags/continous")!,
+        archive: .githubRelease(assetSuffix: "-MacOS-arm64.dmg"),
+        homepageURL: URL(string: "https://github.com/EKA2L1/EKA2L1")!,
+        license: "GPL-2.0",
+        systems: [.ngage],
+        portableHome: nil
+    )
+
+    public static let zquestClassic = StandaloneEmulator(
+        id: "zquest-classic",
+        name: "ZQuest Classic",
+        summary: String(localized: "Runs Zelda Classic quests (.qst), native on Apple Silicon.", bundle: .module),
+        appBundleName: "ZQuest Classic.app",
+        executableRelativePath: "Contents/MacOS/zplayer",
+        argumentTemplate: "-fullscreen -standalone {romPath}",
+        downloadURL: URL(string: "https://api.github.com/repos/ZQuestClassic/ZQuestClassic/releases/latest")!,
+        archive: .githubRelease(assetSuffix: "-mac-universal.dmg"),
+        homepageURL: URL(string: "https://zquestclassic.com")!,
+        license: "GPL-3.0",
+        systems: [.zc210],
+        portableHome: nil
+    )
+
+    public static let vpinball = StandaloneEmulator(
+        id: "vpinball",
+        name: "Visual Pinball X",
+        summary: String(localized: "Plays Visual Pinball X tables (.vpx), native on Apple Silicon.", bundle: .module),
+        appBundleName: "VPinballX_GL.app",
+        executableRelativePath: "Contents/MacOS/VPinballX_GL",
+        argumentTemplate: "-Play {romPath}",
+        downloadURL: URL(string: "https://api.github.com/repos/vpinball/vpinball/releases/latest")!,
+        archive: .githubRelease(assetSuffix: "-macos-arm64.zip"),
+        homepageURL: URL(string: "https://github.com/vpinball/vpinball")!,
+        license: "GPL-3.0",
+        systems: [.vpinball],
+        portableHome: nil
+    )
+
+    public static let ruffle = StandaloneEmulator(
+        id: "ruffle",
+        name: "Ruffle",
+        summary: String(localized: "The Flash Player emulator, native on Apple Silicon.", bundle: .module),
+        appBundleName: "Ruffle.app",
+        executableRelativePath: "Contents/MacOS/ruffle",
+        argumentTemplate: "--fullscreen {romPath}",
+        downloadURL: URL(string: "https://api.github.com/repos/ruffle-rs/ruffle/releases/latest")!,
+        archive: .githubRelease(assetSuffix: "-macos-universal.tar.gz"),
+        homepageURL: URL(string: "https://ruffle.rs")!,
+        license: "MIT / Apache-2.0",
+        systems: [.flash],
+        portableHome: nil
+    )
+
+    public static let love = StandaloneEmulator(
+        id: "love",
+        name: "LÖVE",
+        summary: String(localized: "Runs LÖVE 2D Lua games (.love), native on Apple Silicon.", bundle: .module),
+        appBundleName: "love.app",
+        executableRelativePath: "Contents/MacOS/love",
+        argumentTemplate: "{romPath}",
+        downloadURL: URL(string: "https://api.github.com/repos/love2d/love/releases/latest")!,
+        archive: .githubRelease(assetSuffix: "-macos.zip"),
+        homepageURL: URL(string: "https://love2d.org")!,
+        license: "zlib",
+        systems: [.love],
+        portableHome: nil
+    )
+
+    public static let standaloneEmulators: [StandaloneEmulator] = [duckStation, dolphin, xemu, xemuChihiro, macXenos, devilutionX, rpcs3, pcsx2, pcsx2x6, vita3K, shadPS4, keisho, odin, ryujinx, ares, eka2l1, zquestClassic, vpinball, ruffle, love]
 
     // MARK: - Per-system table
 
@@ -618,6 +708,8 @@ public enum EmulatorCatalog {
     private static let mameCurrent = RecommendedCore("mame_libretro", "MAME", String(localized: "Current MAME; needs romsets from the same MAME version.", bundle: .module))
     private static let beetlePCE = RecommendedCore("mednafen_pce_libretro", "Beetle PCE", String(localized: "Accurate PC Engine, CD and SuperGrafx.", bundle: .module))
     private static let puaeCD = RecommendedCore("puae_libretro", "PUAE", String(localized: "The Amiga core, set to the CD32 or CDTV for these discs.", bundle: .module))
+    private static let amiberryCore = RecommendedCore("amiberry_libretro", "Amiberry", String(localized: "Fast Amiga, CD32 and CDTV core.", bundle: .module))
+    private static let ep128Core = RecommendedCore("ep128emu_core_libretro", "ep128emu", String(localized: "Enterprise 64/128 and Videoton TVC.", bundle: .module))
     private static let beetlePCEFast = RecommendedCore("mednafen_pce_fast_libretro", "Beetle PCE Fast", String(localized: "Lighter PC Engine core.", bundle: .module))
 
     private static let amiarcadiaCore = RecommendedCore("amiarcadia_libretro", "AmiArcadia", String(localized: "Arcadia 2001, Interton VC 4000 and their clones.", bundle: .module))
@@ -832,7 +924,10 @@ public enum EmulatorCatalog {
         .init(systemID: .psvita, cores: [], standalone: [vita3K], bios: [], prefersStandalone: true),
         .init(systemID: .xbox, cores: [], standalone: [xemu], bios: [], prefersStandalone: true),
         .init(systemID: .scummvm, cores: [RecommendedCore("scummvm_libretro", "ScummVM", String(localized: "LucasArts, Sierra and other classic adventures.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
-        .init(systemID: .doom, cores: [RecommendedCore("prboom_libretro", "PrBoom", String(localized: "DOOM, DOOM II, Final DOOM and their WADs.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .doom, cores: [
+            RecommendedCore("prboom_libretro", "PrBoom", String(localized: "DOOM, DOOM II, Final DOOM and their WADs.", bundle: .module)),
+            RecommendedCore("uzdoom_libretro", "UZDoom", String(localized: "Modern DOOM engine with PK3 and mod support.", bundle: .module))
+        ], standalone: [], bios: [], prefersStandalone: false),
         .init(systemID: .cannonball, cores: [RecommendedCore("cannonball_libretro", "Cannonball", String(localized: "OutRun rebuilt, from the arcade ROMs beside it.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
         .init(systemID: .cavestory, cores: [RecommendedCore("nxengine_libretro", "NXEngine", String(localized: "Cave Story's engine, rebuilt.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
         .init(systemID: .dinothawr, cores: [RecommendedCore("dinothawr_libretro", "Dinothawr", String(localized: "The free puzzle game, as a core.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
@@ -869,7 +964,7 @@ public enum EmulatorCatalog {
         .init(systemID: .odyssey2, cores: [RecommendedCore("o2em_libretro", "O2EM", String(localized: "Odyssey² and Videopac.", bundle: .module))], standalone: [], bios: [BIOSRequirement("o2rom.bin")], prefersStandalone: false),
         .init(systemID: .channelf, cores: [RecommendedCore("freechaf_libretro", "FreeChaF", String(localized: "The Channel F core.", bundle: .module))], standalone: [], bios: [BIOSRequirement("sl31253.bin"), BIOSRequirement("sl31254.bin")], prefersStandalone: false),
         .init(systemID: .c64, cores: [RecommendedCore("vice_x64sc_libretro", "VICE x64sc", String(localized: "Accurate Commodore 64.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
-        .init(systemID: .amiga, cores: [RecommendedCore("puae_libretro", "PUAE", String(localized: "Amiga 500 to 1200, CD32 and CDTV.", bundle: .module))], standalone: [], bios: [BIOSRequirement("kick34005.A500", required: false, note: "Kickstart 1.3; without it a free replacement runs fewer games")], prefersStandalone: false),
+        .init(systemID: .amiga, cores: [RecommendedCore("puae_libretro", "PUAE", String(localized: "Amiga 500 to 1200, CD32 and CDTV.", bundle: .module)), amiberryCore], standalone: [], bios: [BIOSRequirement("kick34005.A500", required: false, note: "Kickstart 1.3; without it a free replacement runs fewer games")], prefersStandalone: false),
         .init(systemID: .zxspectrum, cores: [RecommendedCore("fuse_libretro", "Fuse", String(localized: "The ZX Spectrum emulator.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
         .init(systemID: .amstradcpc, cores: [RecommendedCore("cap32_libretro", "Caprice32", String(localized: "The Amstrad CPC core.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
         .init(systemID: .mame, cores: [mameCurrent, RecommendedCore("mame2003_plus_libretro", "MAME 2003-Plus", String(localized: "Older, lighter MAME; needs 0.78 romsets.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
@@ -877,11 +972,11 @@ public enum EmulatorCatalog {
         // No libretro core runs Triforce games; Dolphin's own app does.
         .init(systemID: .triforce, cores: [], standalone: [dolphin], bios: [], prefersStandalone: true),
 
-        .init(systemID: .amigacd32, cores: [puaeCD], standalone: [], bios: [
+        .init(systemID: .amigacd32, cores: [puaeCD, amiberryCore], standalone: [], bios: [
             BIOSRequirement("kick40060.CD32", note: "CD32 Kickstart 3.1"),
             BIOSRequirement("kick40060.CD32.ext", note: "CD32 extended ROM")
         ], prefersStandalone: false),
-        .init(systemID: .cdtv, cores: [puaeCD], standalone: [], bios: [
+        .init(systemID: .cdtv, cores: [puaeCD, amiberryCore], standalone: [], bios: [
             BIOSRequirement("kick34005.A500", note: "Kickstart 1.3"),
             BIOSRequirement("kick34005.CDTV", note: "CDTV extended ROM")
         ], prefersStandalone: false),
@@ -948,7 +1043,38 @@ public enum EmulatorCatalog {
         .init(systemID: .switch, cores: [], standalone: [ryujinx], bios: [
             BIOSRequirement("switch/prod.keys", note: "Dumped from your own Switch"),
             BIOSRequirement("switch/title.keys", required: false, note: "Dumped from your own Switch")
-        ], prefersStandalone: true)
+        ], prefersStandalone: true),
+        .init(systemID: .gametank, cores: [RecommendedCore("gametank_libretro", "GameTank", String(localized: "The GameTank open-source 8-bit console.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .playdia, cores: [RecommendedCore("playdiaemu_libretro", "PlaydiaEmu", String(localized: "The Bandai Playdia interactive CD console.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .enterprise, cores: [ep128Core], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .tvc, cores: [ep128Core], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .commanderx16, cores: [RecommendedCore("x16emu_libretro", "X16emu", String(localized: "The Commander X16 retro computer.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .dice, cores: [RecommendedCore("dice_libretro", "DICE", String(localized: "Discrete-logic 1970s arcade games.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .vemulator, cores: [RecommendedCore("vemulator_libretro", "VeMUlator", String(localized: "Sega Dreamcast VMU minigames.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .gong, cores: [RecommendedCore("gong_libretro", "Gong", String(localized: "Classic Pong.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .studio2, cores: [mameMachine], standalone: [], bios: [mameSet(.studio2)], prefersStandalone: false),
+        .init(systemID: .pcw, cores: [mameMachine], standalone: [], bios: [mameSet(.pcw)], prefersStandalone: false),
+        .init(systemID: .gp32, cores: [mameMachine], standalone: [], bios: [mameSet(.gp32)], prefersStandalone: false),
+        .init(systemID: .tvgames, cores: [mameRomsets], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .laseractive, cores: [], standalone: [ares], bios: [], prefersStandalone: true),
+        .init(systemID: .ngage, cores: [], standalone: [eka2l1], bios: [], prefersStandalone: true),
+        .init(systemID: .zc210, cores: [], standalone: [zquestClassic], bios: [], prefersStandalone: true),
+        .init(systemID: .vpinball, cores: [], standalone: [vpinball], bios: [], prefersStandalone: true),
+        .init(systemID: .daphne, cores: [RecommendedCore("dirksimple_libretro", "DirkSimple", String(localized: "Laserdisc arcade games such as Dragon's Lair.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .quake2, cores: [
+            RecommendedCore("vitaquake2_libretro", "vitaQuake 2", String(localized: "Quake II.", bundle: .module)),
+            RecommendedCore("vitaquake2-rogue_libretro", "vitaQuake 2: Ground Zero", String(localized: "Quake II: Ground Zero.", bundle: .module)),
+            RecommendedCore("vitaquake2-xatrix_libretro", "vitaQuake 2: The Reckoning", String(localized: "Quake II: The Reckoning.", bundle: .module)),
+            RecommendedCore("vitaquake2-zaero_libretro", "vitaQuake 2: Zaero", String(localized: "Quake II: Zaero.", bundle: .module))
+        ], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .quake3, cores: [RecommendedCore("vitaquake3_libretro", "vitaQuake 3", String(localized: "Quake III Arena.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .eduke32, cores: [RecommendedCore("eduke32_libretro", "EDuke32", String(localized: "Duke Nukem 3D and Build engine games.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .mrboom, cores: [RecommendedCore("mrboom_libretro", "MrBoom", String(localized: "8-player Bomberman clone.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .superbroswar, cores: [RecommendedCore("superbroswar_libretro", "Super Mario War", String(localized: "Multiplayer Mario-themed arena game.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .xrick, cores: [RecommendedCore("xrick_libretro", "XRick", String(localized: "Rick Dangerous engine.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .bennugd, cores: [RecommendedCore("bennugd_libretro", "BennuGD", String(localized: "Games made with BennuGD.", bundle: .module))], standalone: [], bios: [], prefersStandalone: false),
+        .init(systemID: .flash, cores: [], standalone: [ruffle], bios: [], prefersStandalone: true),
+        .init(systemID: .love, cores: [], standalone: [love], bios: [], prefersStandalone: true)
     ]
 
     public static func recommendation(for systemID: CanonicalSystemID) -> SystemEmulatorRecommendation? {

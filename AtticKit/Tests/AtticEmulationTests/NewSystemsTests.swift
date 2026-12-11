@@ -177,4 +177,30 @@ struct NewSystemsTests {
             #expect(!BIOSChecksums.expected(for: name).isEmpty, "\(name)")
         }
     }
+
+    @Test func batocera44AndRetroBat84SystemsAreFullSystems() throws {
+        let newSystems: [CanonicalSystemID] = [
+            .gametank, .playdia, .enterprise, .tvc, .commanderx16, .dice, .vemulator, .gong,
+            .studio2, .pcw, .gp32, .tvgames,
+            .laseractive, .ngage, .zc210, .vpinball, .daphne,
+            .quake2, .quake3, .eduke32, .mrboom, .superbroswar, .xrick, .bennugd, .flash, .love
+        ]
+        for system in newSystems {
+            let definition = try #require(SystemTaxonomy.definition(for: system), "\(system.rawValue)")
+            #expect(SystemTaxonomy.system(forBatoceraShortName: definition.batoceraShortName)?.canonicalID == system)
+            #expect(SystemTaxonomy.system(forESDEShortName: definition.esdeShortName)?.canonicalID == system)
+            #expect(SystemROMExtensions.extensions(for: system)?.isEmpty == false, "\(system.rawValue)")
+            let rec = try #require(EmulatorCatalog.recommendation(for: system), "\(system.rawValue)")
+            #expect(!rec.cores.isEmpty || !rec.standalone.isEmpty, "\(system.rawValue)")
+        }
+        // Renames and core updates from Batocera v44 & RetroBat v8.3/v8.4.
+        #expect(SystemTaxonomy.system(forShortName: "psxarcade")?.canonicalID == .zinc)
+        #expect(SystemTaxonomy.system(forShortName: "zn1")?.canonicalID == .zinc)
+        #expect(SystemTaxonomy.system(forShortName: "zn2")?.canonicalID == .zinc)
+        #expect(SystemTaxonomy.system(forShortName: "uzdoom")?.canonicalID == .doom)
+        #expect(SystemTaxonomy.system(forShortName: "gzdoom")?.canonicalID == .doom)
+        #expect(SystemTaxonomy.system(forShortName: "amstradpcw")?.canonicalID == .pcw)
+        #expect(EmulatorCatalog.recommendation(for: .doom)?.cores.contains { $0.coreIdentifier == "uzdoom_libretro" } == true)
+        #expect(EmulatorCatalog.recommendation(for: .amiga)?.cores.contains { $0.coreIdentifier == "amiberry_libretro" } == true)
+    }
 }

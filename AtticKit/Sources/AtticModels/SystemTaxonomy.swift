@@ -522,7 +522,7 @@ public enum SystemTaxonomy {
             batoceraShortName: "zinc",
             esdeShortName: "zinc",
             retroArchSystemIDs: ["zinc"],
-            category: .arcade, otherShortNames: ["sonyzn"]
+            category: .arcade, otherShortNames: ["sonyzn", "psxarcade", "zn1", "zn2"]
         ),
         SystemDefinition(
             canonicalID: .gaelco,
@@ -851,8 +851,8 @@ public enum SystemTaxonomy {
             displayName: "DOOM",
             batoceraShortName: "prboom",
             esdeShortName: "doom",
-            retroArchSystemIDs: ["doom", "prboom"],
-            category: .computer, otherShortNames: ["prboom"]
+            retroArchSystemIDs: ["doom", "prboom", "uzdoom"],
+            category: .computer, otherShortNames: ["prboom", "uzdoom", "gzdoom"]
         ),
         SystemDefinition(
             canonicalID: .quake,
@@ -1421,6 +1421,214 @@ public enum SystemTaxonomy {
             esdeShortName: "switch",
             retroArchSystemIDs: [],
             category: .console
+        ),
+        SystemDefinition(
+            canonicalID: .gametank,
+            displayName: "GameTank",
+            batoceraShortName: "gametank",
+            esdeShortName: "gametank",
+            retroArchSystemIDs: ["gametank"],
+            category: .console
+        ),
+        SystemDefinition(
+            canonicalID: .playdia,
+            displayName: "Bandai Playdia",
+            batoceraShortName: "playdia",
+            esdeShortName: "playdia",
+            retroArchSystemIDs: ["playdia"],
+            category: .console
+        ),
+        SystemDefinition(
+            canonicalID: .enterprise,
+            displayName: "Enterprise 64/128",
+            batoceraShortName: "enterprise",
+            esdeShortName: "enterprise",
+            retroArchSystemIDs: ["enterprise_128", "ep128"],
+            category: .computer, otherShortNames: ["ep128"]
+        ),
+        SystemDefinition(
+            canonicalID: .tvc,
+            displayName: "Videoton TVC",
+            batoceraShortName: "tvc",
+            esdeShortName: "tvc",
+            retroArchSystemIDs: ["videoton_tvc"],
+            category: .computer
+        ),
+        SystemDefinition(
+            canonicalID: .commanderx16,
+            displayName: "Commander X16",
+            batoceraShortName: "commanderx16",
+            esdeShortName: "commanderx16",
+            retroArchSystemIDs: ["commander_x16"],
+            category: .computer, otherShortNames: ["x16"]
+        ),
+        SystemDefinition(
+            canonicalID: .dice,
+            displayName: "DICE",
+            batoceraShortName: "dice",
+            esdeShortName: "dice",
+            retroArchSystemIDs: ["dice"],
+            category: .arcade
+        ),
+        SystemDefinition(
+            canonicalID: .vemulator,
+            displayName: "Sega Dreamcast VMU",
+            batoceraShortName: "vemulator",
+            esdeShortName: "vemulator",
+            retroArchSystemIDs: ["vmu", "dreamcast_vmu"],
+            category: .handheld, otherShortNames: ["vmu"]
+        ),
+        SystemDefinition(
+            canonicalID: .gong,
+            displayName: "Pong",
+            batoceraShortName: "gong",
+            esdeShortName: "gong",
+            retroArchSystemIDs: ["gong"],
+            category: .console
+        ),
+        SystemDefinition(
+            canonicalID: .studio2,
+            displayName: "RCA Studio II",
+            batoceraShortName: "studio2",
+            esdeShortName: "studio2",
+            retroArchSystemIDs: [],
+            category: .console
+        ),
+        SystemDefinition(
+            canonicalID: .pcw,
+            displayName: "Amstrad PCW",
+            batoceraShortName: "pcw",
+            esdeShortName: "pcw",
+            retroArchSystemIDs: [],
+            category: .computer, otherShortNames: ["amstradpcw"]
+        ),
+        SystemDefinition(
+            canonicalID: .gp32,
+            displayName: "GamePark GP32",
+            batoceraShortName: "gp32",
+            esdeShortName: "gp32",
+            retroArchSystemIDs: [],
+            category: .handheld
+        ),
+        SystemDefinition(
+            canonicalID: .tvgames,
+            displayName: "Plug & Play TV Games",
+            batoceraShortName: "tvgames",
+            esdeShortName: "tvgames",
+            retroArchSystemIDs: [],
+            category: .console
+        ),
+        SystemDefinition(
+            canonicalID: .laseractive,
+            displayName: "Pioneer LaserActive",
+            batoceraShortName: "laseractive",
+            esdeShortName: "laseractive",
+            retroArchSystemIDs: [],
+            category: .console
+        ),
+        SystemDefinition(
+            canonicalID: .ngage,
+            displayName: "Nokia N-Gage",
+            batoceraShortName: "ngage",
+            esdeShortName: "ngage",
+            retroArchSystemIDs: [],
+            category: .handheld, otherShortNames: ["symbian"]
+        ),
+        SystemDefinition(
+            canonicalID: .zc210,
+            displayName: "Zelda Classic",
+            batoceraShortName: "zc210",
+            esdeShortName: "zc210",
+            retroArchSystemIDs: [],
+            category: .console, otherShortNames: ["zeldaclassic", "zquest"]
+        ),
+        SystemDefinition(
+            canonicalID: .vpinball,
+            displayName: "Visual Pinball X",
+            batoceraShortName: "vpinball",
+            esdeShortName: "vpinball",
+            retroArchSystemIDs: [],
+            category: .arcade
+        ),
+        SystemDefinition(
+            canonicalID: .daphne,
+            displayName: "Daphne",
+            batoceraShortName: "daphne",
+            esdeShortName: "daphne",
+            retroArchSystemIDs: ["daphne"],
+            category: .arcade, otherShortNames: ["singe", "actionmax"]
+        ),
+        SystemDefinition(
+            canonicalID: .quake2,
+            displayName: "Quake II",
+            batoceraShortName: "quake2",
+            esdeShortName: "quake2",
+            retroArchSystemIDs: ["quake_2", "vitaquake2"],
+            category: .computer, otherShortNames: ["vitaquake2"]
+        ),
+        SystemDefinition(
+            canonicalID: .quake3,
+            displayName: "Quake III",
+            batoceraShortName: "quake3",
+            esdeShortName: "quake3",
+            retroArchSystemIDs: ["quake_3", "vitaquake3"],
+            category: .computer, otherShortNames: ["vitaquake3"]
+        ),
+        SystemDefinition(
+            canonicalID: .eduke32,
+            displayName: "EDuke32",
+            batoceraShortName: "eduke32",
+            esdeShortName: "eduke32",
+            retroArchSystemIDs: ["eduke32"],
+            category: .computer
+        ),
+        SystemDefinition(
+            canonicalID: .mrboom,
+            displayName: "MrBoom",
+            batoceraShortName: "mrboom",
+            esdeShortName: "mrboom",
+            retroArchSystemIDs: ["mrboom"],
+            category: .computer
+        ),
+        SystemDefinition(
+            canonicalID: .superbroswar,
+            displayName: "Super Mario War",
+            batoceraShortName: "superbroswar",
+            esdeShortName: "superbroswar",
+            retroArchSystemIDs: ["superbroswar"],
+            category: .computer
+        ),
+        SystemDefinition(
+            canonicalID: .xrick,
+            displayName: "xrick",
+            batoceraShortName: "xrick",
+            esdeShortName: "xrick",
+            retroArchSystemIDs: ["xrick"],
+            category: .computer
+        ),
+        SystemDefinition(
+            canonicalID: .bennugd,
+            displayName: "BennuGD",
+            batoceraShortName: "bennugd",
+            esdeShortName: "bennugd",
+            retroArchSystemIDs: ["bennugd"],
+            category: .computer
+        ),
+        SystemDefinition(
+            canonicalID: .flash,
+            displayName: "Flash",
+            batoceraShortName: "flash",
+            esdeShortName: "flash",
+            retroArchSystemIDs: [],
+            category: .computer
+        ),
+        SystemDefinition(
+            canonicalID: .love,
+            displayName: "LÖVE",
+            batoceraShortName: "love",
+            esdeShortName: "love",
+            retroArchSystemIDs: [],
+            category: .computer
         )
     ]
 

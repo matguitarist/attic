@@ -127,7 +127,11 @@ public enum TheGamesDBSystemID {
         .samcoupe: 4979,
         .fm7: 4978,
         .fmtowns: 4932,
-        .switch: 4971
+        .switch: 4971,
+        .dice: 23, .daphne: 23, .tvgames: 23,
+        .ngage: 4938,
+        .quake2: 1, .quake3: 1, .eduke32: 1, .mrboom: 1, .superbroswar: 1, .xrick: 1, .bennugd: 1,
+        .flash: 1, .love: 1, .zc210: 1, .gong: 1
     ]
 
     public static func platformID(for canonicalID: CanonicalSystemID) -> Int? {

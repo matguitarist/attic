@@ -295,6 +295,16 @@
         }
       }
     },
+    "8-player Bomberman clone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clone de Bomberman jusqu’à 8 joueurs."
+          }
+        }
+      }
+    },
     "Accurate ColecoVision core.": {
       "localizations": {
         "fr": {
@@ -546,6 +556,16 @@
         }
       }
     },
+    "Classic Pong.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Pong classique."
+          }
+        }
+      }
+    },
     "ColecoVision, CreatiVision and My Vision.": {
       "localizations": {
         "fr": {
@@ -666,6 +686,16 @@
         }
       }
     },
+    "Discrete-logic 1970s arcade games.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeux d’arcade à logique discrète des années 1970."
+          }
+        }
+      }
+    },
     "Dolphin as a RetroArch core; the standalone app is more complete.": {
       "localizations": {
         "fr": {
@@ -712,6 +742,16 @@
         }
       }
     },
+    "Duke Nukem 3D and Build engine games.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duke Nukem 3D et les jeux du moteur Build."
+          }
+        }
+      }
+    },
     "Each game is a MAME romset with its artwork.": {
       "localizations": {
         "fr": {
@@ -722,12 +762,32 @@
         }
       }
     },
+    "Enterprise 64/128 and Videoton TVC.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enterprise 64/128 et Videoton TVC."
+          }
+        }
+      }
+    },
     "Famicom Disk System support built in.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Prise en charge intégrée du Famicom Disk System."
+          }
+        }
+      }
+    },
+    "Fast Amiga, CD32 and CDTV core.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cœur rapide pour Amiga, CD32 et CDTV."
           }
         }
       }
@@ -792,6 +852,16 @@
         }
       }
     },
+    "Games made with BennuGD.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeux créés avec BennuGD."
+          }
+        }
+      }
+    },
     "Games made with RPG Maker 2000 and 2003.": {
       "localizations": {
         "fr": {
@@ -818,6 +888,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jeux pour téléphones Java (.jar) ; beaucoup tournent, pas tous."
+          }
+        }
+      }
+    },
+    "Laserdisc arcade games such as Dragon's Lair.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeux d’arcade sur LaserDisc tels que Dragon’s Lair."
           }
         }
       }
@@ -882,6 +962,16 @@
         }
       }
     },
+    "Modern DOOM engine with PK3 and mod support.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moteur DOOM moderne prenant en charge les fichiers PK3 et les mods."
+          }
+        }
+      }
+    },
     "Most accurate NES core, with disk support.": {
       "localizations": {
         "fr": {
@@ -908,6 +998,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le cœur Saturn le plus précis."
+          }
+        }
+      }
+    },
+    "Multi-system emulator with Pioneer LaserActive support, native on Apple Silicon.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Émulateur multisystème prenant en charge le Pioneer LaserActive, natif sur Apple Silicon."
+          }
+        }
+      }
+    },
+    "Multiplayer Mario-themed arena game.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeu d’arène multijoueur dans l’univers de Mario."
           }
         }
       }
@@ -1082,12 +1192,72 @@
         }
       }
     },
+    "Plays Visual Pinball X tables (.vpx), native on Apple Silicon.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance les tables Visual Pinball X (.vpx), natif sur Apple Silicon."
+          }
+        }
+      }
+    },
     "Plays zipped DOS games directly.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lance directement les jeux DOS zippés."
+          }
+        }
+      }
+    },
+    "Quake II.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quake II."
+          }
+        }
+      }
+    },
+    "Quake II: Ground Zero.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quake II : Ground Zero."
+          }
+        }
+      }
+    },
+    "Quake II: The Reckoning.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quake II : The Reckoning."
+          }
+        }
+      }
+    },
+    "Quake II: Zaero.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quake II : Zaero."
+          }
+        }
+      }
+    },
+    "Quake III Arena.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quake III Arena."
           }
         }
       }
@@ -1122,6 +1292,16 @@
         }
       }
     },
+    "Rick Dangerous engine.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moteur de Rick Dangerous."
+          }
+        }
+      }
+    },
     "Runs DSiWare in DSi mode, installing each game on the NAND for the session.": {
       "localizations": {
         "fr": {
@@ -1132,12 +1312,32 @@
         }
       }
     },
+    "Runs LÖVE 2D Lua games (.love), native on Apple Silicon.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance les jeux 2D Lua LÖVE (.love), natif sur Apple Silicon."
+          }
+        }
+      }
+    },
     "Runs Sega Pico storyware.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Fait tourner les livres-jeux Sega Pico."
+          }
+        }
+      }
+    },
+    "Runs Zelda Classic quests (.qst), native on Apple Silicon.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance les quêtes Zelda Classic (.qst), natif sur Apple Silicon."
           }
         }
       }
@@ -1158,6 +1358,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lance la machine avec le jeu dans son lecteur ou son port. Son set MAME va dans le dossier BIOS."
+          }
+        }
+      }
+    },
+    "Sega Dreamcast VMU minigames.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mini-jeux VMU Sega Dreamcast."
           }
         }
       }
@@ -1252,6 +1462,16 @@
         }
       }
     },
+    "The Bandai Playdia interactive CD console.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La console CD interactive Bandai Playdia."
+          }
+        }
+      }
+    },
     "The CD-i core.": {
       "localizations": {
         "fr": {
@@ -1268,6 +1488,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le cœur Channel F."
+          }
+        }
+      }
+    },
+    "The Commander X16 retro computer.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur rétro Commander X16."
           }
         }
       }
@@ -1362,12 +1592,32 @@
         }
       }
     },
+    "The Flash Player emulator, native on Apple Silicon.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’émulateur Flash Player, natif sur Apple Silicon."
+          }
+        }
+      }
+    },
     "The GameCube and Wii emulator, which also runs Triforce arcade games.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "L’émulateur GameCube et Wii, qui fait aussi tourner les jeux d’arcade Triforce."
+          }
+        }
+      }
+    },
+    "The GameTank open-source 8-bit console.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La console 8 bits open source GameTank."
           }
         }
       }
@@ -1568,6 +1818,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le Sinclair ZX81."
+          }
+        }
+      }
+    },
+    "The Symbian OS and Nokia N-Gage emulator, native on Apple Silicon.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’émulateur Symbian OS et Nokia N-Gage, natif sur Apple Silicon."
           }
         }
       }

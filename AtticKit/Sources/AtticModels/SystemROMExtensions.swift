@@ -95,7 +95,7 @@ public enum SystemROMExtensions {
         // start a game, run as they are (see PortLaunch).
         .ports: ["app", "command", "sh"],
         .scummvm: ["scummvm"],
-        .doom: ["iwad", "pk3", "pwad", "wad"],
+        .doom: ["gzdoom", "ipk3", "iwad", "pk3", "pwad", "uzdoom", "wad"],
         .quake: ["quake"],
         .easyrpg: ["easyrpg", "zip"],
         .x68000: ["2hd", "88d", "cmd", "d88", "dim", "dup", "hdf", "hdm", "img", "m3u", "xdf", "zip"],
@@ -189,7 +189,34 @@ public enum SystemROMExtensions {
         .chihiro: ["bin"],
         // A folder of the game's MPQ files.
         .devilutionx: ["game"],
-        .switch: ["nca", "nro", "nso", "nsp", "xci"]
+        .switch: ["nca", "nro", "nso", "nsp", "xci"],
+        // Added from Batocera v44 and RetroBat v8.4.
+        .gametank: ["gtr", "zip"],
+        .playdia: ["bin", "cue", "img", "iso", "zip"],
+        .enterprise: ["128", "bas", "com", "dsk", "dtf", "img", "tap", "trn", "vhd", "zip"],
+        .tvc: ["cas", "dsk", "img", "tvcwav", "zip"],
+        .commanderx16: ["prg", "zip"],
+        .dice: ["dmy", "zip"],
+        .vemulator: ["bin", "vms", "zip"],
+        .gong: ["gong", "zip"],
+        .studio2: ["7z", "bin", "st2", "zip"],
+        .pcw: ["7z", "dsk", "zip"],
+        .gp32: ["7z", "smc", "zip"],
+        .tvgames: ["7z", "zip"],
+        .laseractive: ["mmi"],
+        .ngage: ["ngage", "symbian", "zip"],
+        .zc210: ["qst", "zip"],
+        .vpinball: ["7z", "vpx", "zip"],
+        .daphne: ["daphne", "ogv", "zip"],
+        .quake2: ["pak", "quake2"],
+        .quake3: ["pk3", "quake3"],
+        .eduke32: ["dat", "grp", "ssi"],
+        .mrboom: ["game", "mrboom"],
+        .superbroswar: ["sbw", "zip"],
+        .xrick: ["zip"],
+        .bennugd: ["dcb", "zip"],
+        .flash: ["swf"],
+        .love: ["love", "lua", "zip"]
     ]
 
     /// Lowercased extensions without the dot; `nil` for a system with no

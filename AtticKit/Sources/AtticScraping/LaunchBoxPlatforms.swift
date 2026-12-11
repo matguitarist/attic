@@ -150,6 +150,21 @@ public enum LaunchBoxPlatforms {
         .camplynx: ["Camputers Lynx"],
         .adam: ["Coleco ADAM"],
         .switch: ["Nintendo Switch"],
+        .playdia: ["Bandai Playdia"],
+        .enterprise: ["Enterprise"],
+        .tvc: ["Videoton TVC"],
+        .dice: ["Arcade"],
+        .studio2: ["RCA Studio II"],
+        .pcw: ["Amstrad PCW"],
+        .gp32: ["GamePark GP32"],
+        .tvgames: ["Arcade"],
+        .laseractive: ["Pioneer LaserActive"],
+        .ngage: ["Nokia N-Gage"],
+        .vpinball: ["Pinball"],
+        .daphne: ["American Laser Games", "Arcade"],
+        .quake2: ["Windows"], .quake3: ["Windows"], .eduke32: ["MS-DOS", "Windows"],
+        .mrboom: ["Windows"], .superbroswar: ["Windows"], .xrick: ["MS-DOS", "Windows"],
+        .bennugd: ["Windows"], .flash: ["Web Browser"], .love: ["Windows"], .zc210: ["Windows"]
     ]
 
     /// Most likely first; empty when LaunchBox has no platform for it.

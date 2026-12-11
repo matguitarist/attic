@@ -163,7 +163,15 @@ public enum ScreenScraperSystemID {
         .camplynx: 88,
         .adam: 89,
         .bk: 93,
-        .switch: 225
+        .switch: 225,
+        // Verified against Batocera's ScreenScraper.cpp.
+        .gp32: 101,
+        .ngage: 30,
+        .vpinball: 198,
+        .daphne: 49,
+        .dice: 75, .tvgames: 75,
+        .quake2: 135, .quake3: 135, .eduke32: 135, .mrboom: 135, .superbroswar: 135, .xrick: 135, .bennugd: 135,
+        .flash: 135, .love: 135, .zc210: 135, .gong: 135
     ]
 
     public static func systemeID(for canonicalID: CanonicalSystemID) -> Int? {

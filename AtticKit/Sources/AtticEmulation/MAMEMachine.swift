@@ -64,7 +64,10 @@ public struct MAMEMachine: Sendable, Hashable {
         "apfm1000": .init("apfm1000", "cart"),
         "socrates": .init("socrates", "cart"),
         "pv2000": .init("pv2000", "cart"),
+        "studio2": .init("studio2", "cart"),
+        "gp32": .init("gp32", "memc"),
         "lcdgames": .init("", ""),
+        "tvgames": .init("", ""),
         // Computers.
         "apple2": .init("apple2ee", "flop1"),
         "apple2gs": .init("apple2gs", "flop3", byExtension: ["dsk": "flop1", "do": "flop1", "po": "flop1", "nib": "flop1"]),
@@ -87,6 +90,7 @@ public struct MAMEMachine: Sendable, Hashable {
         "tutor": .init("tutor", "cart", byExtension: ["wav": "cass"]),
         "aquarius": .init("aquarius", "cart", byExtension: ["caq": "cass", "wav": "cass"]),
         "vg5k": .init("vg5k", "cass", autoboot: #"CLOAD\n"#),
+        "pcw": .init("pcw8256", "flop1"),
     ]
 
     /// The slot `romURL` goes in.
