@@ -21,22 +21,40 @@ enum ROMFolderNotes {
     /// Makes a folder in the first ROMs folder for every system Attic
     /// knows (ES-DE's name for it), so it's clear where games go. Skips
     /// systems that already have one under any name, and removed systems.
-    static func createSystemFolders(romsRoots: [URL], defaults: UserDefaults = .standard) {
+    /// When `onlyNew` is false, also recreates folders that were previously
+    /// created and later deleted. Returns the number of folders created.
+    @discardableResult
+    static func createSystemFolders(romsRoots: [URL], onlyNew: Bool = true, defaults: UserDefaults = .standard) -> Int {
         let fileManager = FileManager.default
-        guard let root = romsRoots.first, fileManager.fileExists(atPath: root.path) else { return }
+        guard let root = romsRoots.first, fileManager.fileExists(atPath: root.path) else { return 0 }
         // APFS ignores case, so "SNES" counts as "snes".
         let existing = Set(romsRoots.flatMap { root in
             ((try? fileManager.contentsOfDirectory(atPath: root.path)) ?? []).map { $0.lowercased() }
         })
         var created = Set(defaults.stringArray(forKey: createdFoldersKey) ?? [])
+        var madeCount = 0
         for definition in SystemTaxonomy.allSystems
-        where !created.contains(definition.canonicalID.rawValue) && !RemovedSystems.contains(definition.canonicalID) {
+        where (!onlyNew || !created.contains(definition.canonicalID.rawValue)) && !RemovedSystems.contains(definition.canonicalID) {
             if !definition.allShortNames.contains(where: { existing.contains($0.lowercased()) }) {
-                try? fileManager.createDirectory(at: root.appending(path: definition.esdeShortName, directoryHint: .isDirectory), withIntermediateDirectories: false)
+                if (try? fileManager.createDirectory(at: root.appending(path: definition.esdeShortName, directoryHint: .isDirectory), withIntermediateDirectories: false)) != nil {
+                    madeCount += 1
+                }
             }
             created.insert(definition.canonicalID.rawValue)
         }
         defaults.set(created.sorted(), forKey: createdFoldersKey)
+        return madeCount
+    }
+
+    /// Creates any missing system folders (for non-removed systems), their
+    /// Media subfolders, and refreshes `_sysinfo.txt` in every system folder.
+    /// Returns the number of system folders created.
+    @discardableResult
+    static func createMissingFoldersAndInfo(romsRoots: [URL], biosDirectory: URL, defaults: UserDefaults = .standard) -> Int {
+        let made = createSystemFolders(romsRoots: romsRoots, onlyNew: false, defaults: defaults)
+        createMediaFolders(romsRoots: romsRoots, defaults: defaults)
+        write(romsRoots: romsRoots, biosDirectory: biosDirectory)
+        return made
     }
 
     /// Media folders already made ("<system>/<kind>"), likewise.

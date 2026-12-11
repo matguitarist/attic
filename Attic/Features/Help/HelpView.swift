@@ -24,22 +24,61 @@ struct HelpView: View {
     static let windowID = "help"
 
     @Environment(HelpNavigator.self) private var navigator
+    @State private var searchText = ""
+
+    private var trimmedQuery: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var matchingTopics: [HelpTopic] {
+        guard !trimmedQuery.isEmpty else { return HelpTopic.allCases }
+        return HelpTopic.allCases.filter { topic in
+            topic.title.localizedCaseInsensitiveContains(trimmedQuery)
+                || topic.sections.contains { $0.heading.localizedCaseInsensitiveContains(trimmedQuery) }
+        }
+    }
+
+    private func matchingSystems(in category: SystemCategory) -> [SystemDefinition] {
+        SystemTaxonomy.allSystems
+            .filter { $0.category == category && matchesQuery($0) }
+            .sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
+    }
+
+    private func matchesQuery(_ system: SystemDefinition) -> Bool {
+        guard !trimmedQuery.isEmpty else { return true }
+        if system.displayName.localizedCaseInsensitiveContains(trimmedQuery) { return true }
+        if system.allShortNames.contains(where: { $0.localizedCaseInsensitiveContains(trimmedQuery) }) { return true }
+        if let info = SystemHelpContent.info(for: system.canonicalID),
+           info.manufacturer.localizedCaseInsensitiveContains(trimmedQuery) {
+            return true
+        }
+        if let rec = EmulatorCatalog.recommendation(for: system.canonicalID) {
+            if rec.cores.contains(where: { $0.displayName.localizedCaseInsensitiveContains(trimmedQuery) }) { return true }
+            if rec.standalone.contains(where: { $0.name.localizedCaseInsensitiveContains(trimmedQuery) }) { return true }
+        }
+        return false
+    }
+
+    private var hasAnyMatches: Bool {
+        !matchingTopics.isEmpty || SystemCategory.allCases.contains { !matchingSystems(in: $0).isEmpty }
+    }
 
     var body: some View {
         @Bindable var navigator = navigator
 
         NavigationSplitView {
             List(selection: $navigator.selection) {
-                Section("Help") {
-                    ForEach(HelpTopic.allCases) { topic in
-                        Label(topic.title, systemImage: topic.symbolName)
-                            .tag(HelpPage.topic(topic))
+                let topics = matchingTopics
+                if !topics.isEmpty {
+                    Section("Help") {
+                        ForEach(topics) { topic in
+                            Label(topic.title, systemImage: topic.symbolName)
+                                .tag(HelpPage.topic(topic))
+                        }
                     }
                 }
                 ForEach(SystemCategory.allCases, id: \.self) { category in
-                    let systems = SystemTaxonomy.allSystems
-                        .filter { $0.category == category }
-                        .sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
+                    let systems = matchingSystems(in: category)
                     if !systems.isEmpty {
                         Section(category.title) {
                             ForEach(systems, id: \.canonicalID) { system in
@@ -50,8 +89,12 @@ struct HelpView: View {
                         }
                     }
                 }
+                if !trimmedQuery.isEmpty && !hasAnyMatches {
+                    ContentUnavailableView.search(text: trimmedQuery)
+                }
             }
             .listStyle(.sidebar)
+            .searchable(text: $searchText, placement: .sidebar, prompt: "Search systems and help")
             .navigationSplitViewColumnWidth(min: 200, ideal: 240)
         } detail: {
             switch navigator.selection {

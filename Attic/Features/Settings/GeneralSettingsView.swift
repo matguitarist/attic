@@ -13,6 +13,7 @@ struct GeneralSettingsView: View {
     @Environment(AppUpdater.self) private var appUpdater
     @State private var isChoosingFolder = false
     @State private var isChoosingEmulationFolder = false
+    @State private var folderCreationStatus: String?
     @State private var language = AppLanguage.current
     @AppStorage(AppAppearance.key) private var appearance = AppAppearance.system
     @Environment(ToolsCoordinator.self) private var tools
@@ -43,6 +44,22 @@ struct GeneralSettingsView: View {
                     }
                 }
                 Button("Add Folder…") { isChoosingFolder = true }
+                if !romsRootsStore.rootURLs.isEmpty {
+                    LabeledContent {
+                        Button("Create Missing Folders") {
+                            let created = ROMFolderNotes.createMissingFoldersAndInfo(
+                                romsRoots: romsRootsStore.rootURLs,
+                                biosDirectory: emulationFolderStore.folder.bios
+                            )
+                            folderCreationStatus = created == 0
+                                ? String(localized: "All system folders are already present; info files refreshed.")
+                                : String(localized: "Created \(created) missing system folders and refreshed info files.")
+                        }
+                    } label: {
+                        Text("System folders and info files")
+                        Text(folderCreationStatus ?? String(localized: "New systems added in updates are created automatically at launch. Use this to recreate deleted folders and refresh _sysinfo.txt."))
+                    }
+                }
                 Toggle("Hide systems with no games", isOn: $hidesEmptySystems)
                 Toggle(isOn: $playsVideoPreviews) {
                     Text("Play video previews")
