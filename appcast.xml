@@ -3,6 +3,20 @@
     <channel>
         <title>Attic</title>
         <item>
+            <title>2.16.1</title>
+            <pubDate>Fri, 11 Dec 2026 18:14:35 -0500</pubDate>
+            <sparkle:version>64</sparkle:version>
+            <sparkle:shortVersionString>2.16.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Help search, missing system folders and updated file types
+
+- Added a search bar in the Help window sidebar to quickly find systems by name, ROM folder short name, manufacturer or emulator.
+- Added a Create Missing Folders button in Settings › General › ROMs Folders to recreate deleted system folders, their Media subfolders and refresh `_sysinfo.txt` on demand (new systems added in updates are also created automatically at launch).
+- Updated supported ROM file extensions across 26 systems to match current emulators and RetroBat/Batocera (including `.7z`/`.zip` for Arduboy, VICE, ZX81, X68000, Neo Geo CD, EasyRPG, Lutro, LÖVE and Daphne; `.dsk` for Oric Atmos and Atari 8-bit; `.cue` for PC-98; `.mdf`/`.mds` for Dreamcast; `.kip` for Switch; `.pak` for Quake).
+]]></description>
+            <enclosure url="https://github.com/matguitarist/attic/releases/download/v2.16.1/Attic-2.16.1.zip" length="26019670" type="application/octet-stream" sparkle:edSignature="8KUzIUQSzyWX0tMU/Mg3RQ+VXbQBYlEONPT49oC0sg6Fcookl2iODoWHqlNRBsahzkX+6Gg3ck4MHiPw+8i4Cw=="/>
+        </item>
+        <item>
             <title>2.16.0</title>
             <pubDate>Fri, 11 Dec 2026 17:20:49 -0500</pubDate>
             <sparkle:version>63</sparkle:version>
