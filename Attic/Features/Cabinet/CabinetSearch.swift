@@ -62,7 +62,7 @@ struct CabinetSearchView: View {
             HStack(spacing: 28) {
                 // On the keyboard, typing types and Delete deletes.
                 if gamepad.glyphFamily == .keyboard {
-                    Label("Delete", glyph: .symbol("delete.left"))
+                    Label("Delete", glyph: .key(.symbol("delete.left")))
                     Label("Done", glyph: gamepad.backGlyph)
                 } else {
                     Label("Type", glyph: gamepad.confirmGlyph)

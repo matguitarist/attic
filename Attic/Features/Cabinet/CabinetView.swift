@@ -740,7 +740,7 @@ struct CabinetHintBar: View {
         .foregroundStyle(installed.theme.palette.secondaryText.color)
     }
 
-    private func hint(_ glyph: ButtonGlyph, _ label: LocalizedStringKey) -> some View {
+    private func hint(_ glyph: HintGlyph, _ label: LocalizedStringKey) -> some View {
         Label(label, glyph: glyph)
             .labelStyle(.titleAndIcon)
     }

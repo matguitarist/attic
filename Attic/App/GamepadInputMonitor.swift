@@ -75,9 +75,11 @@ final class GamepadInputMonitor {
 
     private var gameControllerName: String?
     /// What the GameController pad in use calls itself, for its buttons.
-    private var gameControllerCategory: String?
+    private(set) var gameControllerCategory: String?
     private let controllerSettingsStore: ControllerSettingsStore
     private var usbPadNames: [UInt64: String] = [:]
+    /// The pads Attic reads over USB itself, which macOS doesn't list.
+    var usbControllerNames: [String] { usbPadNames.values.sorted() }
     private var usbPadStates: [UInt64: XInputPadState] = [:]
     private var usbSource: XInputUSBGamepadSource?
     private var switch2Source: Switch2USBGamepadSource?
@@ -117,6 +119,10 @@ final class GamepadInputMonitor {
             MainActor.assumeIsolated { GCController.controllers().forEach { self?.attach($0) } }
         }
         center.addObserver(forName: .GCControllerDidDisconnect, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.refreshConnectedController() }
+        }
+        // Another pad was picked up: the hints show its buttons.
+        center.addObserver(forName: .GCControllerDidBecomeCurrent, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.refreshConnectedController() }
         }
         GCController.controllers().forEach(attach)
@@ -296,30 +302,32 @@ final class GamepadInputMonitor {
         return ControllerFamily.symbol(name: name, category: gameControllerCategory)
     }
 
+    /// `physical` as drawn on the controller in use, or its key.
+    func glyph(for physical: PhysicalButton) -> HintGlyph {
+        guard glyphFamily == .keyboard else { return padGlyph(for: physical) }
+        return .key(glyphFamily.glyph(for: physical, layout: controllerSettingsStore.settings.layout))
+    }
+
+    var confirmGlyph: HintGlyph { glyph(for: confirmButton) }
+    var backGlyph: HintGlyph { glyph(for: backButton) }
+    var favoriteGlyph: HintGlyph { glyph(for: .top) }
+    var menuGlyph: HintGlyph { glyph(for: .start) }
+
     /// For places about the pad itself (button mapping, the controller
     /// help), which mean a pad even when the keyboard is in use.
-    private var padFamily: ControllerFamily {
-        glyphFamily == .keyboard ? .xbox : glyphFamily
-    }
+    func padGlyph(for physical: PhysicalButton) -> HintGlyph { .pad(physical, padFamily) }
 
-    /// `physical` as drawn on the controller in use, or its key.
-    func glyph(for physical: PhysicalButton) -> ButtonGlyph {
-        glyphFamily.glyph(for: physical, layout: controllerSettingsStore.settings.layout)
-    }
+    var confirmPadGlyph: HintGlyph { padGlyph(for: confirmButton) }
+    var backPadGlyph: HintGlyph { padGlyph(for: backButton) }
 
-    var confirmGlyph: ButtonGlyph { glyph(for: confirmButton) }
-    var backGlyph: ButtonGlyph { glyph(for: backButton) }
-    var favoriteGlyph: ButtonGlyph { glyph(for: .top) }
-    var menuGlyph: ButtonGlyph { glyph(for: .start) }
-
-    /// The pad's SF Symbol for `physical`.
+    /// The pad's SF Symbol for `physical`, where only a symbol fits.
     func symbol(for physical: PhysicalButton) -> String {
-        guard case .symbol(let name) = padFamily.glyph(for: physical) else { return "circle" }
+        let family = glyphFamily == .keyboard ? ControllerFamily.xbox : glyphFamily
+        guard case .symbol(let name) = family.glyph(for: physical) else { return "circle" }
         return name
     }
 
     var confirmButtonSymbol: String { symbol(for: confirmButton) }
-    var backButtonSymbol: String { symbol(for: backButton) }
     var favoriteButtonSymbol: String { symbol(for: .top) }
 
     private var confirmButton: PhysicalButton {
@@ -330,8 +338,15 @@ final class GamepadInputMonitor {
         controllerSettingsStore.settings.layout == .classic ? .right : .bottom
     }
 
+    /// A made-up controller, for pictures of Cabinet Mode.
+    func showSample(named name: String) {
+        gameControllerName = name
+        gameControllerCategory = nil
+    }
+
     private func refreshConnectedController() {
-        let controller = GCController.controllers().first { $0.extendedGamepad != nil }
+        let pads = GCController.controllers().filter { $0.extendedGamepad != nil }
+        let controller = pads.first { $0 === GCController.current } ?? pads.first
         gameControllerName = controller.map { $0.vendorName ?? "Game Controller" }
         gameControllerCategory = controller?.productCategory
         if controller == nil {

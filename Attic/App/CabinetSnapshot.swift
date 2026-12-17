@@ -64,6 +64,9 @@ enum CabinetSnapshot {
             if themeIDs == nil || themeIDs?.contains("page") == true {
                 try gamePage(seed, into: folder)
             }
+            if themeIDs == nil || themeIDs?.contains("controller") == true {
+                try controllers(seed, into: folder)
+            }
             if themeIDs == nil || themeIDs?.contains("marquee") == true {
                 try marquees(seed, into: folder)
             }
@@ -72,6 +75,33 @@ enum CabinetSnapshot {
             FileHandle.standardError.write(Data("Snapshot failed: \(error)\n".utf8))
             exit(1)
         }
+    }
+
+    /// The hints at the bottom of Cabinet Mode with each kind of controller,
+    /// and Settings › Controller.
+    private static func controllers(_ seed: Seed, into folder: URL) throws {
+        let names = ["Pro Controller", "DualSense Wireless Controller", "Xbox Wireless Controller", "Stadia Controller"]
+        let pads = names.map { name in
+            let pad = GamepadInputMonitor(controllerSettingsStore: seed.controllerSettings)
+            pad.showSample(named: name)
+            return pad
+        }
+        let theme = CabinetTheme.builtIns[0]
+        let hints = folder.appending(path: "controller-hints.png")
+        try capture(VStack(spacing: 24) {
+            ForEach(Array(pads.enumerated()), id: \.offset) { _, pad in
+                CabinetHintBar(level: .games, backGoesToSystems: true, isFiltered: false, onMenu: {}).environment(pad)
+            }
+        }
+        .padding(24)
+        .background(theme.palette.background.color)
+        .environment(\.cabinetTheme, CabinetThemeStore.Installed(theme: theme))
+        .environment(seed.controllerSettings), to: hints, size: CGSize(width: 1280, height: 260))
+        print(hints.path)
+        let settings = folder.appending(path: "controller-settings.png")
+        try capture(ControllerSettingsView().environment(pads[0]).environment(seed.controllerSettings),
+                    to: settings, size: CGSize(width: 620, height: 1500))
+        print(settings.path)
     }
 
     /// The marquee screen in each of its states, and with a theme that
@@ -224,6 +254,7 @@ enum CabinetSnapshot {
         let launchCoordinator: LaunchCoordinator
         /// For the game page, which reads the pad's buttons.
         let gamepad: GamepadInputMonitor
+        let controllerSettings: ControllerSettingsStore
 
         init() throws {
             let roms = URL(fileURLWithPath: NSTemporaryDirectory()).appending(path: "Attic-snapshot-roms", directoryHint: .isDirectory)
@@ -233,6 +264,7 @@ enum CabinetSnapshot {
             let emulation = EmulationFolderStore(userDefaults: defaults, romsRoots: [roms])
             let controllerSettings = ControllerSettingsStore(userDefaults: defaults, emulationFolderStore: emulation)
             launchCoordinator = LaunchCoordinator(controllerSettingsStore: controllerSettings)
+            self.controllerSettings = controllerSettings
             gamepad = GamepadInputMonitor(controllerSettingsStore: controllerSettings)
 
             let entries: [(system: String, file: String, title: String, hue: Double, medium: Bool)] = [

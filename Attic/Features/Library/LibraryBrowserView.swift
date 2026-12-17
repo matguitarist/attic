@@ -475,21 +475,27 @@ private struct ControllerHelpView: View {
             Label(controllerName, systemImage: gamepad.controllerSymbol)
                 .font(.headline)
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
-                row(Text("D-pad / Left Stick"), "Browse games")
-                row(Text(Image(systemName: gamepad.confirmButtonSymbol)), "Play")
-                row(Text(Image(systemName: gamepad.backButtonSymbol)), "Exit Cabinet Mode")
-                row(Text(Image(systemName: gamepad.favoriteButtonSymbol)), "Add to / remove from Favorites")
-                row(Text("\(Image(systemName: gamepad.symbol(for: .l1))) / \(Image(systemName: gamepad.symbol(for: .r1)))"), "Previous / next system")
-                row(Text(Image(systemName: gamepad.symbol(for: .start))), "Cabinet Mode (full screen)")
+                row("Browse games") { Text("D-pad / Left Stick") }
+                row("Play") { ButtonGlyphView(gamepad.confirmPadGlyph) }
+                row("Exit Cabinet Mode") { ButtonGlyphView(gamepad.backPadGlyph) }
+                row("Add to / remove from Favorites") { ButtonGlyphView(gamepad.padGlyph(for: .top)) }
+                row("Previous / next system") {
+                    HStack(spacing: 6) {
+                        ButtonGlyphView(gamepad.padGlyph(for: .l1))
+                        Text(verbatim: "/")
+                        ButtonGlyphView(gamepad.padGlyph(for: .r1))
+                    }
+                }
+                row("Cabinet Mode (full screen)") { ButtonGlyphView(gamepad.padGlyph(for: .start)) }
             }
             .font(.callout)
         }
         .padding()
     }
 
-    private func row(_ control: Text, _ action: LocalizedStringKey) -> some View {
+    private func row(_ action: LocalizedStringKey, @ViewBuilder control: () -> some View) -> some View {
         GridRow {
-            control.foregroundStyle(.secondary)
+            control().foregroundStyle(.secondary)
             Text(action)
         }
     }

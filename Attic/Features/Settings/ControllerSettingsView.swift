@@ -15,6 +15,8 @@ struct ControllerSettingsView: View {
         @Bindable var gamepad = gamepad
 
         Form {
+            ConnectedControllersSection()
+
             Section {
                 Picker("Confirm Button", selection: $store.settings.layout) {
                     Text("Bottom — Xbox, PlayStation").tag(ButtonLayout.classic)
@@ -22,9 +24,9 @@ struct ControllerSettingsView: View {
                 }
                 LabeledContent("Confirm / Back") {
                     HStack(spacing: 6) {
-                        Image(systemName: gamepad.confirmButtonSymbol)
+                        ButtonGlyphView(gamepad.confirmPadGlyph)
                         Text("/")
-                        Image(systemName: gamepad.backButtonSymbol)
+                        ButtonGlyphView(gamepad.backPadGlyph)
                     }
                     .font(.title3)
                 }
@@ -159,7 +161,7 @@ private struct ButtonMappingSection: View {
                         } else {
                             Picker(button.title, selection: binding(for: button)) {
                                 ForEach(PhysicalButton.allCases, id: \.self) { physical in
-                                    Label(physical.title, systemImage: gamepad.symbol(for: physical))
+                                    PadButtonLabel(button: physical, family: gamepad.padFamily)
                                         .tag(physical)
                                 }
                             }
@@ -226,29 +228,6 @@ extension RetroPadButton {
         case .down: String(localized: "D-pad Down")
         case .left: String(localized: "D-pad Left")
         case .right: String(localized: "D-pad Right")
-        }
-    }
-}
-
-extension PhysicalButton {
-    var title: String {
-        switch self {
-        case .bottom: String(localized: "Bottom (A / Cross)")
-        case .right: String(localized: "Right (B / Circle)")
-        case .left: String(localized: "Left (X / Square)")
-        case .top: String(localized: "Top (Y / Triangle)")
-        case .l1: "L1 / LB"
-        case .r1: "R1 / RB"
-        case .l2: "L2 / LT"
-        case .r2: "R2 / RT"
-        case .l3: String(localized: "Left Stick Click")
-        case .r3: String(localized: "Right Stick Click")
-        case .select: "Select / View"
-        case .start: "Start / Menu"
-        case .dpadUp: String(localized: "D-pad Up")
-        case .dpadDown: String(localized: "D-pad Down")
-        case .dpadLeft: String(localized: "D-pad Left")
-        case .dpadRight: String(localized: "D-pad Right")
         }
     }
 }

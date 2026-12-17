@@ -3,17 +3,19 @@ import AtticModels
 
 /// A controller button or keyboard key, at the size of the text around it.
 struct ButtonGlyphView: View {
-    let glyph: ButtonGlyph
+    let glyph: HintGlyph
 
-    nonisolated init(_ glyph: ButtonGlyph) {
+    nonisolated init(_ glyph: HintGlyph) {
         self.glyph = glyph
     }
 
     var body: some View {
         switch glyph {
-        case .symbol(let name):
+        case .pad(let button, let family):
+            PadButtonView(button: button, family: family)
+        case .key(.symbol(let name)):
             Image(systemName: name)
-        case .key(let label):
+        case .key(.key(let label)):
             Text(verbatim: label)
                 .font(.system(.callout, design: .rounded, weight: .semibold))
                 .padding(.horizontal, 6)
@@ -41,7 +43,7 @@ extension ControllerFamily {
 
 extension Label where Title == Text, Icon == ButtonGlyphView {
     /// A hint: what a button does, with the button.
-    init(_ title: LocalizedStringKey, glyph: ButtonGlyph) {
+    init(_ title: LocalizedStringKey, glyph: HintGlyph) {
         self.init { Text(title) } icon: { ButtonGlyphView(glyph) }
     }
 }

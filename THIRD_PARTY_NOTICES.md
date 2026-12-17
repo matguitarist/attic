@@ -19,6 +19,12 @@ identify each system. Attic isn't affiliated with or endorsed by any of them.
 `tools/import-system-logos.py` rebuilds the catalog from the original
 download.
 
+## Controller button icons
+
+The buttons drawn in hints and in Settings come from **Universal Dynamic
+Input** by **Venomalia**, through ControllerKit, under CC0 1.0 (public domain):
+https://github.com/Venomalia/UniversalDynamicInput
+
 ## Known BIOS checksums
 
 `AtticKit/Sources/AtticEmulation/Resources/KnownBIOS.tsv` lists the names,

@@ -4679,16 +4679,6 @@
         }
       }
     },
-    "Bottom (A / Cross)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bas (A / Croix)"
-          }
-        }
-      }
-    },
     "Bottom confirms": {
       "localizations": {
         "fr": {
@@ -5871,6 +5861,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manette"
+          }
+        }
+      }
+    },
+    "Controllers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manettes"
           }
         }
       }
@@ -10155,26 +10155,6 @@
         }
       }
     },
-    "Left (X / Square)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gauche (X / Carré)"
-          }
-        }
-      }
-    },
-    "Left Stick Click": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clic du stick gauche"
-          }
-        }
-      }
-    },
     "Left out, not part of this set: %@": {
       "localizations": {
         "fr": {
@@ -14216,26 +14196,6 @@
         }
       }
     },
-    "Right (B / Circle)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Droite (B / Rond)"
-          }
-        }
-      }
-    },
-    "Right Stick Click": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clic du stick droit"
-          }
-        }
-      }
-    },
     "Right confirms": {
       "localizations": {
         "fr": {
@@ -16853,16 +16813,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Outils"
-          }
-        }
-      }
-    },
-    "Top (Y / Triangle)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haut (Y / Triangle)"
           }
         }
       }
