@@ -9057,12 +9057,12 @@
         }
       }
     },
-    "Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, R2 to fast-forward: in RetroArch, DuckStation, PCSX2 and Dolphin, like Select + Start to quit. The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. Games save normally on the way out.": {
+    "Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, R2 to fast-forward: in RetroArch, DuckStation, PCSX2 and Dolphin, like Select + Start to quit. The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. DuckStation and PCSX2 number controllers in no set order: with only the controller in use, the one you used last is always player 1; turn it off for two players. Games save normally on the way out.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maintenez Select et appuyez sur R1 pour sauvegarder un état, L1 pour le charger, Gauche ou Droite pour changer d’emplacement, R2 pour l’avance rapide : dans RetroArch, DuckStation, PCSX2 et Dolphin, comme Select + Start pour quitter. Le stick gauche et le menu de jeu s’appliquent aux jeux RetroArch ; le menu de jeu reprend, sauvegarde et charge des états, et quitte. Les jeux sauvegardent normalement en quittant."
+            "value": "Maintenez Select et appuyez sur R1 pour sauvegarder un état, L1 pour le charger, Gauche ou Droite pour changer d’emplacement, R2 pour l’avance rapide : dans RetroArch, DuckStation, PCSX2 et Dolphin, comme Select + Start pour quitter. Le stick gauche et le menu de jeu s’appliquent aux jeux RetroArch ; le menu de jeu reprend, sauvegarde et charge des états, et quitte. DuckStation et PCSX2 numérotent les manettes dans un ordre variable : si seule la manette utilisée joue, la dernière utilisée est toujours le joueur 1 ; désactivez l’option pour jouer à deux. Les jeux sauvegardent normalement en quittant."
           }
         }
       }
@@ -12197,6 +12197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seul un BIOS d'arcade (comme konamigx.zip) peut être déposé sur un jeu. Déposez les jeux sur la liste des jeux."
+          }
+        }
+      }
+    },
+    "Only the controller in use plays in DuckStation and PCSX2": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seule la manette utilisée joue dans DuckStation et PCSX2"
           }
         }
       }

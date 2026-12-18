@@ -467,6 +467,12 @@ final class LaunchCoordinator {
                 } else if emulator.id == EmulatorCatalog.odin.id {
                     extraArguments = try retroArchStore.emulationFolderStore.folder.odinLaunchArguments(for: CanonicalSystemID(game.systemCanonicalID), romURL: game.romAbsoluteURL)
                 }
+                // These bind SDL's first controller, and SDL numbers them in
+                // no set order: showing it only the one in use makes that
+                // one player 1.
+                if emulator.portableHome?.padBindings != nil, controllerSettingsStore.settings.onlyControllerInUse {
+                    environment.merge(GamePlayers.sdlEnvironmentForControllerInUse()) { _, new in new }
+                }
             }
             return try CustomEmulatorLauncher().launch(
                 executableURL: profile.executableURL,

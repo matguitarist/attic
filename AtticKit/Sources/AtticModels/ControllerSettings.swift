@@ -74,6 +74,10 @@ public struct ControllerSettings: Sendable, Codable, Hashable {
     /// the slot and fast-forwards (`GameHotkey`), in RetroArch and the
     /// standalone emulators that can.
     public var stateHotkeys: Bool
+    /// Emulators that bind "SDL's first controller" (DuckStation, PCSX2)
+    /// see only the controller used last, so it's always player 1. Off
+    /// for two players, whose order SDL then picks.
+    public var onlyControllerInUse: Bool
 
     public init(
         layout: ButtonLayout = .classic,
@@ -81,7 +85,8 @@ public struct ControllerSettings: Sendable, Codable, Hashable {
         quitWithSelectStart: Bool = true,
         leftStickAsDPad: Bool = false,
         pauseMenu: PauseMenuCombo = .holdStart,
-        stateHotkeys: Bool = true
+        stateHotkeys: Bool = true,
+        onlyControllerInUse: Bool = true
     ) {
         self.layout = layout
         self.buttonMapping = buttonMapping
@@ -89,6 +94,7 @@ public struct ControllerSettings: Sendable, Codable, Hashable {
         self.leftStickAsDPad = leftStickAsDPad
         self.pauseMenu = pauseMenu
         self.stateHotkeys = stateHotkeys
+        self.onlyControllerInUse = onlyControllerInUse
     }
 
     public static let `default` = ControllerSettings()
@@ -104,6 +110,7 @@ public struct ControllerSettings: Sendable, Codable, Hashable {
         leftStickAsDPad = try container.decodeIfPresent(Bool.self, forKey: .leftStickAsDPad) ?? defaults.leftStickAsDPad
         pauseMenu = (try? container.decodeIfPresent(PauseMenuCombo.self, forKey: .pauseMenu)) ?? defaults.pauseMenu
         stateHotkeys = try container.decodeIfPresent(Bool.self, forKey: .stateHotkeys) ?? defaults.stateHotkeys
+        onlyControllerInUse = try container.decodeIfPresent(Bool.self, forKey: .onlyControllerInUse) ?? defaults.onlyControllerInUse
     }
 }
 

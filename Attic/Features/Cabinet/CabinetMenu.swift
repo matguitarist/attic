@@ -541,6 +541,8 @@ struct CabinetMenuView: View {
                             kind: .toggle($controllerSettings.settings.quitWithSelectStart)),
             CabinetMenuItem(id: "states", title: String(localized: "Save and load states with Select"), symbol: "square.and.arrow.down",
                             kind: .toggle($controllerSettings.settings.stateHotkeys)),
+            CabinetMenuItem(id: "solo", title: String(localized: "Only the controller in use plays in DuckStation and PCSX2"), symbol: "person",
+                            kind: .toggle($controllerSettings.settings.onlyControllerInUse)),
             CabinetMenuItem(id: "pause", title: String(localized: "Game menu"), symbol: "pause.circle",
                             kind: .choice(options: PauseMenuCombo.allCases.map(\.title), selection: Binding(
                                 get: { PauseMenuCombo.allCases.firstIndex(of: controllerSettings.settings.pauseMenu) ?? 0 },

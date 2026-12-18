@@ -48,13 +48,14 @@ struct ControllerSettingsView: View {
                 Toggle("Left stick also works as the D-pad", isOn: $store.settings.leftStickAsDPad)
                 Toggle("Quit games with Select + Start", isOn: $store.settings.quitWithSelectStart)
                 Toggle("Save and load states with Select", isOn: $store.settings.stateHotkeys)
+                Toggle("Only the controller in use plays in DuckStation and PCSX2", isOn: $store.settings.onlyControllerInUse)
                 Picker("Game menu", selection: $store.settings.pauseMenu) {
                     ForEach(PauseMenuCombo.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
             } header: {
                 Text("In Games")
             } footer: {
-                Text("Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, R2 to fast-forward: in RetroArch, DuckStation, PCSX2 and Dolphin, like Select + Start to quit. The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. Games save normally on the way out.")
+                Text("Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, R2 to fast-forward: in RetroArch, DuckStation, PCSX2 and Dolphin, like Select + Start to quit. The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. DuckStation and PCSX2 number controllers in no set order: with only the controller in use, the one you used last is always player 1; turn it off for two players. Games save normally on the way out.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

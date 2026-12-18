@@ -25,5 +25,6 @@ struct PhysicalButtonTests {
         let settings = try JSONDecoder().decode(ControllerSettings.self, from: Data(#"{"layout":"nintendo"}"#.utf8))
         #expect(settings.layout == .nintendo)
         #expect(settings.layout.confirm == .right)
+        #expect(settings.stateHotkeys && settings.onlyControllerInUse, "new settings start on")
     }
 }

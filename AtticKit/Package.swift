@@ -22,7 +22,7 @@ let package = Package(
         .package(url: "https://github.com/matguitarist/FileKit", from: "0.3.0"),
         .package(url: "https://github.com/matguitarist/SteamKit", from: "0.2.0"),
         .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0"),
-        .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.6.0")
+        .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.7.0")
     ],
     targets: [
         .target(name: "AtticModels", dependencies: [.product(name: "AchievementsKit", package: "AchievementsKit"),
