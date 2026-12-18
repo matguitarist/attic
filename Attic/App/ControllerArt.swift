@@ -14,19 +14,19 @@ enum HintGlyph: Hashable {
     case key(ButtonGlyph)
 }
 
-/// A controller button as it looks on the pad, as tall as the text around it.
+/// A controller button as it looks on the pad, as tall as the text around it, in the text's color.
 struct PadButtonView: View {
     let button: PhysicalButton
     let family: PadFamily
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        if let image = ControllerButton(rawValue: button.rawValue).flatMap({ PadArt.image($0, family, onDark: colorScheme == .dark) }) {
+        if let image = ControllerButton(rawValue: button.rawValue).flatMap({ PadArt.image($0, family) }) {
             // The hidden symbol gives the size and the baseline.
             Image(systemName: "circle.fill")
                 .hidden()
                 .overlay {
                     Image(decorative: image, scale: 1)
+                        .renderingMode(.template)
                         .resizable()
                         .interpolation(.high)
                         .scaledToFit()
@@ -43,11 +43,10 @@ struct PadButtonView: View {
 private enum PadArt {
     private static var images: [String: CGImage] = [:]
 
-    /// Lightened on a dark background, where the buttons' black bodies would vanish.
-    static func image(_ button: ControllerButton, _ family: PadFamily, onDark: Bool) -> CGImage? {
-        let key = "\(family.rawValue)/\(button.rawValue)/\(onDark)"
+    static func image(_ button: ControllerButton, _ family: PadFamily) -> CGImage? {
+        let key = "\(family.rawValue)/\(button.rawValue)"
         if let image = images[key] { return image }
-        let image = ControllerIcons.image(for: button, on: family, side: 128, onDark: onDark)
+        let image = ControllerIcons.image(for: button, on: family, side: 128)
         images[key] = image
         return image
     }
