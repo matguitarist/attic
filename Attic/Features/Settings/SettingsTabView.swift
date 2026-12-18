@@ -27,7 +27,7 @@ struct SettingsTabView: View {
                 .tabItem { Label("BIOS", systemImage: "cpu") }
                 .tag(Tab.bios)
             ControllerSettingsView()
-                .tabItem { Label("Controller", systemImage: "gamecontroller") }
+                .tabItem { Label("Controls", systemImage: "gamecontroller") }
                 .tag(Tab.controller)
             ScreenScraperSettingsView()
                 .tabItem { Label("ScreenScraper", systemImage: "photo.on.rectangle.angled") }

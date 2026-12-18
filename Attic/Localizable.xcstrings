@@ -4198,6 +4198,7 @@
       }
     },
     "Assign…": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -4792,6 +4793,7 @@
       }
     },
     "Button Mapping": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -4801,7 +4803,18 @@
         }
       }
     },
+    "Button icons follow the controller connected, or show keyboard keys without one.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les icônes des boutons suivent la manette connectée, ou montrent les touches du clavier sans manette."
+          }
+        }
+      }
+    },
     "Buttons are named like on a Super Nintendo pad, RetroArch's standard. By default games use buttons by position, like the console's own pad: on an Xbox-style pad, a Nintendo game's A is the right button. Applies to every player in RetroArch games, and to players 1 and 2 in DuckStation and PCSX2. Changed buttons are shown in bold.": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -5555,6 +5568,16 @@
         }
       }
     },
+    "Click a button, then press the new one on a controller, or choose it from its menu. Buttons are named like on a Super Nintendo pad, RetroArch's standard; by default games use them by position, like the console's own pad. Applies to every player in RetroArch games, and to players 1 and 2 in DuckStation and PCSX2.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur un bouton, puis appuyez sur le nouveau sur une manette, ou choisissez-le dans son menu. Les boutons portent les noms de ceux d’une manette Super Nintendo, la norme de RetroArch ; par défaut, les jeux les utilisent selon leur position, comme la manette de la console. S’applique à tous les joueurs dans les jeux RetroArch, et aux joueurs 1 et 2 dans DuckStation et PCSX2."
+          }
+        }
+      }
+    },
     "Click to choose another logo, or drop a picture on it": {
       "localizations": {
         "fr": {
@@ -5862,6 +5885,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manette"
+          }
+        }
+      }
+    },
+    "Controller button for %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bouton de la manette pour %@"
           }
         }
       }
@@ -10745,6 +10778,16 @@
         }
       }
     },
+    "Menus": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menus"
+          }
+        }
+      }
+    },
     "Middle": {
       "localizations": {
         "fr": {
@@ -12910,6 +12953,7 @@
       }
     },
     "Press Assign, then the button on your controller": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -12930,6 +12974,7 @@
       }
     },
     "Press a button…": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -14046,6 +14091,7 @@
       }
     },
     "Reset to Default": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -15071,11 +15117,22 @@
       }
     },
     "Settings › Controller sets which button confirms: the bottom one (Xbox, PlayStation) or the right one (Nintendo, Switch). It applies to Attic, Cabinet Mode and RetroArch's menus.": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Réglages › Manette choisit le bouton de validation : celui du bas (Xbox, PlayStation) ou celui de droite (Nintendo, Switch). Cela s’applique à Attic, au mode Cabinet et aux menus de RetroArch."
+          }
+        }
+      }
+    },
+    "Settings › Controls sets which button confirms: the bottom one (Xbox, PlayStation) or the right one (Nintendo, Switch). It applies to Attic, Cabinet Mode and RetroArch's menus.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages › Commandes choisit le bouton de validation : celui du bas (Xbox, PlayStation) ou celui de droite (Nintendo, Switch). Cela s’applique à Attic, au mode Cabinet et aux menus de RetroArch."
           }
         }
       }
@@ -15952,6 +16009,7 @@
       }
     },
     "Swap A/B and X/Y": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -17256,7 +17314,6 @@
       }
     },
     "Used in Attic, Cabinet Mode and RetroArch's menus.": {
-      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -17267,6 +17324,7 @@
       }
     },
     "Used in Attic, Cabinet Mode and RetroArch's menus. Button icons follow the controller connected, or show keyboard keys without one.": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {

@@ -1,7 +1,9 @@
 import SwiftUI
 import AtticModels
+import ControllerKit
+import ControllerKitUI
 
-/// Settings › Controller: one global setup for every controller, plus
+/// Settings › Controls: one global setup for every controller, plus
 /// profiles to save and restore it.
 struct ControllerSettingsView: View {
     @Environment(ControllerSettingsStore.self) private var store
@@ -17,6 +19,8 @@ struct ControllerSettingsView: View {
         Form {
             ConnectedControllersSection()
 
+            ButtonsSection(mapping: $store.settings.buttonMapping)
+
             Section {
                 Picker("Confirm Button", selection: $store.settings.layout) {
                     Text("Bottom — Xbox, PlayStation").tag(ButtonLayout.classic)
@@ -30,16 +34,10 @@ struct ControllerSettingsView: View {
                     }
                     .font(.title3)
                 }
-                Picker("Button Icons", selection: $gamepad.buttonIcons) {
-                    Text("Automatic").tag(ControllerFamily?.none)
-                    ForEach(ControllerFamily.allCases, id: \.self) { family in
-                        Label(family.title, systemImage: family.symbol).tag(Optional(family))
-                    }
-                }
             } header: {
-                Text("Layout")
+                Text("Menus")
             } footer: {
-                Text("Used in Attic, Cabinet Mode and RetroArch's menus. Button icons follow the controller connected, or show keyboard keys without one.")
+                Text("Used in Attic, Cabinet Mode and RetroArch's menus.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -59,8 +57,6 @@ struct ControllerSettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-
-            ButtonMappingSection(mapping: $store.settings.buttonMapping)
 
             Section {
                 ForEach(ControllerSettingsStore.presets) { profile in
@@ -142,73 +138,44 @@ struct ControllerSettingsView: View {
     }
 }
 
-/// Which controller button presses each game button — RetroArch's
-/// standard pad, named like a Super Nintendo pad. Pick from a menu, or
-/// press Assign and then the button on the controller.
-private struct ButtonMappingSection: View {
+/// Which controller button presses each game button: RetroArch's standard
+/// pad, named like a Super Nintendo pad. The same Buttons section as every
+/// app's, hearing presses through `GamepadInputMonitor`.
+private struct ButtonsSection: View {
     @Binding var mapping: ButtonMapping
     @Environment(GamepadInputMonitor.self) private var gamepad
     @State private var capturing: RetroPadButton?
 
-    private static let order: [RetroPadButton] = [.a, .b, .x, .y, .l, .r, .l2, .r2, .l3, .r3, .select, .start, .up, .down, .left, .right]
+    private static let order: [RetroPadButton] = [.up, .down, .left, .right, .a, .b, .x, .y, .l, .r, .l2, .r2, .l3, .r3, .select, .start]
 
     var body: some View {
-        Section {
-            ForEach(Self.order, id: \.self) { button in
-                LabeledContent(button.title) {
-                    HStack(spacing: 8) {
-                        if capturing == button {
-                            Text("Press a button…")
-                                .foregroundStyle(.tint)
-                            Button("Cancel") { stopCapture() }
-                        } else {
-                            Picker(button.title, selection: binding(for: button)) {
-                                ForEach(PhysicalButton.mappable, id: \.self) { physical in
-                                    PadButtonLabel(button: physical, family: gamepad.padFamily)
-                                        .tag(physical)
-                                }
-                            }
-                            .labelsHidden()
-                            .fixedSize()
-                            Button("Assign…") { startCapture(for: button) }
-                                .help("Press Assign, then the button on your controller")
-                        }
-                    }
+        ButtonMappingSection(
+            rows: Self.order.map { button in
+                ButtonMappingRow(id: button.title, title: button.title) {
+                    ControllerButtonPicker(String(localized: "Controller button for \(button.title)"),
+                                           selection: Binding { mapping.physical(for: button) } set: { if let new = $0 { mapping.set(new, for: button) } },
+                                           isListening: Binding { capturing == button } set: { capturing = $0 ? button : nil },
+                                           source: gamepad, choices: PhysicalButton.mappable, allowsNone: false)
                 }
-                .fontWeight(mapping.overrides[button] == nil ? .regular : .semibold)
-            }
-            HStack {
-                Button("Swap A/B and X/Y") { mapping = .faceButtonsSwapped }
-                    .disabled(mapping == .faceButtonsSwapped)
-                Spacer()
-                Button("Reset to Default") { mapping = .default }
-                    .disabled(mapping.isDefault)
-            }
-        } header: {
-            Text("Button Mapping")
-        } footer: {
-            Text("Buttons are named like on a Super Nintendo pad, RetroArch's standard. By default games use buttons by position, like the console's own pad: on an Xbox-style pad, a Nintendo game's A is the right button. Applies to every player in RetroArch games, and to players 1 and 2 in DuckStation and PCSX2. Changed buttons are shown in bold.")
+            },
+            controllerCaption: gamepad.connectedControllerName,
+            swap: (.faceButtons, swapFaceButtons),
+            restore: { mapping = .default },
+            canRestore: !mapping.isDefault,
+            accent: .accentColor,
+            footer: Text("Click a button, then press the new one on a controller, or choose it from its menu. Buttons are named like on a Super Nintendo pad, RetroArch's standard; by default games use them by position, like the console's own pad. Applies to every player in RetroArch games, and to players 1 and 2 in DuckStation and PCSX2.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-        }
-        .onDisappear { stopCapture() }
+        )
+        .onDisappear { capturing = nil }
     }
 
-    private func binding(for button: RetroPadButton) -> Binding<PhysicalButton> {
-        Binding(get: { mapping.physical(for: button) }, set: { mapping.set($0, for: button) })
-    }
-
-    private func startCapture(for button: RetroPadButton) {
-        capturing = button
-        gamepad.captureNextButton { physical in
-            mapping.set(physical, for: button)
-            capturing = nil
-        }
-    }
-
-    private func stopCapture() {
-        gamepad.cancelButtonCapture()
-        capturing = nil
+    private func swapFaceButtons() {
+        let (a, b, x, y) = (mapping.physical(for: .a), mapping.physical(for: .b), mapping.physical(for: .x), mapping.physical(for: .y))
+        mapping.set(b, for: .a)
+        mapping.set(a, for: .b)
+        mapping.set(y, for: .x)
+        mapping.set(x, for: .y)
     }
 }
 

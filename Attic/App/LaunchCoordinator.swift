@@ -53,7 +53,7 @@ final class LaunchCoordinator {
     private var currentSession: RunningGameSession?
     private let zippedROMExtractor = ZippedROMExtractor()
 
-    /// Settings › Controller. Applied by configuring each emulator at
+    /// Settings › Controls. Applied by configuring each emulator at
     /// launch — RetroArch's binds and quit combo, DuckStation's PowerOff
     /// hotkey — since emulators own the controller while a game runs.
     private let controllerSettingsStore: ControllerSettingsStore

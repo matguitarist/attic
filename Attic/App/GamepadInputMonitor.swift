@@ -6,7 +6,7 @@ import AtticModels
 
 enum GamepadCommand: Equatable {
     case move(GridMoveDirection)
-    /// The confirm button (bottom or right, per Settings › Controller) —
+    /// The confirm button (bottom or right, per Settings › Controls) —
     /// play the selected game.
     case activate
     /// Y / Triangle.

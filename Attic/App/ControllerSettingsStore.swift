@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import AtticModels
 
-/// The controller settings in effect (Settings › Controller) and the
+/// The controller settings in effect (Settings › Controls) and the
 /// profiles saved from them.
 ///
 /// The current settings live in user defaults; saved profiles live in the

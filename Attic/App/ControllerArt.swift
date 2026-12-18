@@ -64,15 +64,17 @@ struct PadButtonLabel: View {
     }
 }
 
-/// Settings › Controller: what's connected, with its battery. Made anew each
-/// time Settings opens, so the level is current. It never watches presses:
-/// those belong to `GamepadInputMonitor`.
+/// Settings › Controls: what's connected, with its battery, and the button
+/// icons, like every app's Controllers section. Made anew each time Settings
+/// opens, so the level is current. It never watches presses: those belong to
+/// `GamepadInputMonitor`.
 struct ConnectedControllersSection: View {
     @Environment(GamepadInputMonitor.self) private var gamepad
     @State private var monitor = ControllerMonitor.forApp(defaults: nil)
 
     var body: some View {
-        Section("Controllers") {
+        @Bindable var gamepad = gamepad
+        Section {
             if !monitor.controllers.isEmpty || gamepad.usbControllerNames.isEmpty {
                 ConnectedControllersList(monitor, accent: .accentColor)
             }
@@ -88,8 +90,33 @@ struct ConnectedControllersSection: View {
                     }
                 }
             }
+            Picker("Button Icons", selection: $gamepad.buttonIcons) {
+                Text("Automatic").tag(AtticModels.ControllerFamily?.none)
+                ForEach(AtticModels.ControllerFamily.allCases, id: \.self) { family in
+                    Label(family.title, systemImage: family.symbol).tag(Optional(family))
+                }
+            }
+        } header: {
+            Text("Controllers")
+        } footer: {
+            Text("Button icons follow the controller connected, or show keyboard keys without one.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
+}
+
+/// ControllerKitUI's pickers hear presses through Attic's own reader, so
+/// ControllerKit never watches them.
+extension GamepadInputMonitor: ControllerPressSource {
+    var iconFamily: PadFamily? { padFamily }
+    var hasController: Bool { connectedControllerName != nil }
+
+    func listen(_ owner: AnyHashable, _ action: @escaping (ControllerButton) -> Void) {
+        captureNextButton { physical in action(physical) }
+    }
+
+    func stopListening(_ owner: AnyHashable) { cancelButtonCapture() }
 }
 
 extension GamepadInputMonitor {

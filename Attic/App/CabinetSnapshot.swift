@@ -78,7 +78,7 @@ enum CabinetSnapshot {
     }
 
     /// The hints at the bottom of Cabinet Mode with each kind of controller,
-    /// and Settings › Controller.
+    /// and Settings › Controls.
     private static func controllers(_ seed: Seed, into folder: URL) throws {
         let names = ["Pro Controller", "DualSense Wireless Controller", "Xbox Wireless Controller", "Stadia Controller"]
         let pads = names.map { name in
