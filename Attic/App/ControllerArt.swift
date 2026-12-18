@@ -81,7 +81,11 @@ struct ConnectedControllersSection: View {
                 LabeledContent {
                     Text(verbatim: "USB")
                 } label: {
-                    Label(name, systemImage: "gamecontroller.fill")
+                    Label {
+                        Text(name)
+                    } icon: {
+                        ControllerPicture(PadFamily.detect(name: name)).foregroundStyle(.secondary)
+                    }
                 }
             }
         }
