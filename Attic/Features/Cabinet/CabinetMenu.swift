@@ -539,6 +539,8 @@ struct CabinetMenuView: View {
                             kind: .toggle($controllerSettings.settings.leftStickAsDPad)),
             CabinetMenuItem(id: "quit", title: String(localized: "Quit games with Select + Start"), symbol: "xmark.circle",
                             kind: .toggle($controllerSettings.settings.quitWithSelectStart)),
+            CabinetMenuItem(id: "states", title: String(localized: "Save and load states with Select"), symbol: "square.and.arrow.down",
+                            kind: .toggle($controllerSettings.settings.stateHotkeys)),
             CabinetMenuItem(id: "pause", title: String(localized: "Game menu"), symbol: "pause.circle",
                             kind: .choice(options: PauseMenuCombo.allCases.map(\.title), selection: Binding(
                                 get: { PauseMenuCombo.allCases.firstIndex(of: controllerSettings.settings.pauseMenu) ?? 0 },

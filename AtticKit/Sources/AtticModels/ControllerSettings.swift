@@ -25,6 +25,37 @@ public enum PauseMenuCombo: String, Sendable, Codable, CaseIterable {
     }
 }
 
+/// What Select held with another button does in a game, the way Batocera
+/// and RetroBat do it. Select + Start quits, a setting of its own.
+public enum GameHotkey: String, Sendable, CaseIterable {
+    case saveState, loadState, nextSlot, previousSlot, fastForward
+
+    /// The button held with it.
+    public static let modifier: PhysicalButton = .select
+
+    /// The button pressed while the modifier is held.
+    public var button: PhysicalButton {
+        switch self {
+        case .saveState: .r1
+        case .loadState: .l1
+        case .nextSlot: .dpadRight
+        case .previousSlot: .dpadLeft
+        case .fastForward: .r2
+        }
+    }
+
+    /// RetroArch's bind for it.
+    public var retroArchKey: String {
+        switch self {
+        case .saveState: "input_save_state_btn"
+        case .loadState: "input_load_state_btn"
+        case .nextSlot: "input_state_slot_increase_btn"
+        case .previousSlot: "input_state_slot_decrease_btn"
+        case .fastForward: "input_hold_fast_forward_btn"
+        }
+    }
+}
+
 /// How the controller behaves in Attic and in games Attic launches.
 /// One global setting, saved and restored as a whole through profiles.
 public struct ControllerSettings: Sendable, Codable, Hashable {
@@ -39,19 +70,25 @@ public struct ControllerSettings: Sendable, Codable, Hashable {
     public var leftStickAsDPad: Bool
     /// Opens RetroArch's menu during a game.
     public var pauseMenu: PauseMenuCombo
+    /// Select held with another button saves and loads states, changes
+    /// the slot and fast-forwards (`GameHotkey`), in RetroArch and the
+    /// standalone emulators that can.
+    public var stateHotkeys: Bool
 
     public init(
         layout: ButtonLayout = .classic,
         buttonMapping: ButtonMapping = .default,
         quitWithSelectStart: Bool = true,
         leftStickAsDPad: Bool = false,
-        pauseMenu: PauseMenuCombo = .holdStart
+        pauseMenu: PauseMenuCombo = .holdStart,
+        stateHotkeys: Bool = true
     ) {
         self.layout = layout
         self.buttonMapping = buttonMapping
         self.quitWithSelectStart = quitWithSelectStart
         self.leftStickAsDPad = leftStickAsDPad
         self.pauseMenu = pauseMenu
+        self.stateHotkeys = stateHotkeys
     }
 
     public static let `default` = ControllerSettings()
@@ -66,6 +103,7 @@ public struct ControllerSettings: Sendable, Codable, Hashable {
         quitWithSelectStart = try container.decodeIfPresent(Bool.self, forKey: .quitWithSelectStart) ?? defaults.quitWithSelectStart
         leftStickAsDPad = try container.decodeIfPresent(Bool.self, forKey: .leftStickAsDPad) ?? defaults.leftStickAsDPad
         pauseMenu = (try? container.decodeIfPresent(PauseMenuCombo.self, forKey: .pauseMenu)) ?? defaults.pauseMenu
+        stateHotkeys = try container.decodeIfPresent(Bool.self, forKey: .stateHotkeys) ?? defaults.stateHotkeys
     }
 }
 

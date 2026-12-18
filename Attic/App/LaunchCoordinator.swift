@@ -446,6 +446,7 @@ final class LaunchCoordinator {
                 environment = try retroArchStore.emulationFolderStore.folder.prepareStandaloneLaunch(
                     of: emulator, for: CanonicalSystemID(game.systemCanonicalID),
                     quitCombo: controllerSettingsStore.settings.quitWithSelectStart,
+                    stateHotkeys: controllerSettingsStore.settings.stateHotkeys,
                     buttonMapping: controllerSettingsStore.settings.buttonMapping,
                     systemSettings: systemSettings,
                     achievements: RetroAchievementsAccount.current

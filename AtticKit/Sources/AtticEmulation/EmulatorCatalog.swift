@@ -124,6 +124,18 @@ public struct PortableHome: Sendable, Hashable {
         }
     }
     public var padBindings: PadBindings?
+    /// The emulator's name for each `GameHotkey` in its `[Hotkeys]`
+    /// section, bound to Select + the hotkey's button on player 1's
+    /// controller when state hotkeys are on.
+    public var hotkeys: [GameHotkey: String] = [:]
+    /// What `hotkeys` become in the settings file.
+    public var hotkeySettings: [Setting] {
+        GameHotkey.allCases.compactMap { hotkey in
+            hotkeys[hotkey].map {
+                Setting("Hotkeys", $0, "SDL-0/\(GameHotkey.modifier.sdlName) & SDL-0/\(hotkey.button.sdlName)")
+            }
+        }
+    }
 }
 
 /// A BIOS/firmware file a system needs. These are copyrighted and must be
@@ -269,7 +281,12 @@ public enum EmulatorCatalog {
                 // DuckStation chords use " & "; PowerOff in -batch mode exits.
                 .init("Hotkeys", "PowerOff", "SDL-0/Back & SDL-0/Start")
             ],
-            padBindings: .init(names: .duckStation, players: twoPlayers)
+            padBindings: .init(names: .duckStation, players: twoPlayers),
+            hotkeys: [
+                .saveState: "SaveSelectedSaveState", .loadState: "LoadSelectedSaveState",
+                .nextSlot: "SelectNextSaveStateSlot", .previousSlot: "SelectPreviousSaveStateSlot",
+                .fastForward: "FastForward"
+            ]
         )
     )
 
@@ -426,7 +443,8 @@ public enum EmulatorCatalog {
                 // In -batch mode, shutting down exits PCSX2.
                 .init("Hotkeys", "ShutdownVM", "SDL-0/Back & SDL-0/Start")
             ],
-            padBindings: .init(names: .pcsx2, players: twoPlayers)
+            padBindings: .init(names: .pcsx2, players: twoPlayers),
+            hotkeys: pcsx2Hotkeys
         )
     )
 
@@ -463,13 +481,20 @@ public enum EmulatorCatalog {
             quitComboSettings: [
                 .init("Hotkeys", "ShutdownVM", "SDL-0/Back & SDL-0/Start")
             ],
-            padBindings: .init(names: .pcsx2, players: twoPlayers)
+            padBindings: .init(names: .pcsx2, players: twoPlayers),
+            hotkeys: pcsx2Hotkeys
         )
     )
 
     /// Player 1 on the first SDL controller, player 2 on the second
     /// (PCSX2's own defaults are keyboard keys). PCSX2 names SDL buttons
     /// by position: FaceSouth is A on an Xbox pad, Cross on a PlayStation one.
+    private static let pcsx2Hotkeys: [GameHotkey: String] = [
+        .saveState: "SaveStateToSlot", .loadState: "LoadStateFromSlot",
+        .nextSlot: "NextSaveStateSlot", .previousSlot: "PreviousSaveStateSlot",
+        .fastForward: "HoldTurbo"
+    ]
+
     private static let pcsx2ControllerDefaults = twoPlayers.flatMap(pcsx2PadDefaults)
 
     private static func pcsx2PadDefaults(player: Int) -> [PortableHome.Setting] {

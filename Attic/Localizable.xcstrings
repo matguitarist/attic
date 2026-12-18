@@ -4841,12 +4841,12 @@
         }
       }
     },
-    "By default games use buttons by position, like the console's own pad. Button mapping changes which of your controller's buttons does what in RetroArch games, for every player. Select + Start quits a game in RetroArch and DuckStation.": {
+    "By default games use buttons by position, like the console's own pad. Button mapping changes which of your controller's buttons does what in RetroArch games, for every player, and for players 1 and 2 in DuckStation and PCSX2. Select + Start quits a game in RetroArch, DuckStation and PCSX2.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Par défaut, les jeux utilisent les boutons selon leur position, comme sur la manette d’origine. L’attribution des boutons change le rôle de chaque bouton de votre manette dans les jeux RetroArch, pour tous les joueurs. Select + Start quitte un jeu dans RetroArch et DuckStation."
+            "value": "Par défaut, les jeux utilisent les boutons selon leur position, comme sur la manette d’origine. L’attribution des boutons change le rôle de chaque bouton de votre manette dans les jeux RetroArch, pour tous les joueurs, et pour les joueurs 1 et 2 dans DuckStation et PCSX2. Select + Start quitte un jeu dans RetroArch, DuckStation et PCSX2."
           }
         }
       }
@@ -9057,6 +9057,26 @@
         }
       }
     },
+    "Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, R2 to fast-forward: in RetroArch, DuckStation and PCSX2, like Select + Start to quit. The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. Games save normally on the way out.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez Select et appuyez sur R1 pour sauvegarder un état, L1 pour le charger, Gauche ou Droite pour changer d’emplacement, R2 pour l’avance rapide : dans RetroArch, DuckStation et PCSX2, comme Select + Start pour quitter. Le stick gauche et le menu de jeu s’appliquent aux jeux RetroArch ; le menu de jeu reprend, sauvegarde et charge des états, et quitte. Les jeux sauvegardent normalement en quittant."
+          }
+        }
+      }
+    },
+    "Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, or R2 to fast-forward.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez Select et appuyez sur R1 pour sauvegarder un état, L1 pour le charger, Gauche ou Droite pour changer d’emplacement, ou R2 pour l’avance rapide."
+          }
+        }
+      }
+    },
     "Hold Start": {
       "localizations": {
         "fr": {
@@ -11606,6 +11626,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sans sauvegardes d’état, retour arrière, triches ni ralenti, pour tous les points et les classements."
+          }
+        }
+      }
+    },
+    "No state hotkeys": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans raccourcis d’états"
           }
         }
       }
@@ -14397,6 +14427,16 @@
         }
       }
     },
+    "Save and load states with Select": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarder et charger des états avec Select"
+          }
+        }
+      }
+    },
     "Save as New Theme": {
       "localizations": {
         "fr": {
@@ -16413,16 +16453,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "La somme de contrôle du dump connu : le fichier a un en-tête de 512 octets avant."
-          }
-        }
-      }
-    },
-    "The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. Select + Start also quits DuckStation. Games save normally on the way out.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le stick gauche et le menu de jeu s'appliquent aux jeux RetroArch ; le menu de jeu reprend, sauvegarde et charge des états, et quitte. Select + Start quitte aussi DuckStation. Les jeux sauvegardent normalement en quittant."
           }
         }
       }

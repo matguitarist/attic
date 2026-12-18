@@ -469,6 +469,14 @@ public struct EmulationFolder: Sendable, Hashable {
         // player's buttons replaces the default layout outright.
         let mapping = controller.buttonMapping
         let usesMFi = (savedConfig["input_joypad_driver"] ?? "mfi") == "mfi"
+        // Hotkeys are bound to the controller's own buttons, whatever the
+        // mapping does to them in games.
+        if usesMFi, controller.stateHotkeys, let modifier = GameHotkey.modifier.retroArchMFiIndex {
+            settings.append(("input_enable_hotkey_btn", String(modifier)))
+            for hotkey in GameHotkey.allCases {
+                if let index = hotkey.button.retroArchMFiIndex { settings.append((hotkey.retroArchKey, String(index))) }
+            }
+        }
         for port in playerPorts {
             if usesMFi, !mapping.isDefault {
                 for button in RetroPadButton.allCases {
@@ -676,6 +684,7 @@ public struct EmulationFolder: Sendable, Hashable {
         of emulator: StandaloneEmulator,
         for system: CanonicalSystemID,
         quitCombo: Bool = true,
+        stateHotkeys: Bool = true,
         buttonMapping: ButtonMapping = .default,
         systemSettings: SystemSettings = SystemSettings(),
         achievements: AchievementsAccount? = nil
@@ -693,8 +702,9 @@ public struct EmulationFolder: Sendable, Hashable {
             if setting.onlyIfMissing, ini.value(section: setting.section, key: setting.key) != nil { continue }
             ini.set(section: setting.section, key: setting.key, value: expand(setting.value, system: system))
         }
-        for setting in portable.quitComboSettings {
-            if quitCombo {
+        let combos = portable.quitComboSettings.map { ($0, quitCombo) } + portable.hotkeySettings.map { ($0, stateHotkeys) }
+        for (setting, wanted) in combos {
+            if wanted {
                 ini.set(section: setting.section, key: setting.key, value: setting.value)
             } else if ini.value(section: setting.section, key: setting.key) == setting.value {
                 // Only undo our own binding, never one the user set.

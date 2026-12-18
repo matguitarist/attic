@@ -47,13 +47,14 @@ struct ControllerSettingsView: View {
             Section {
                 Toggle("Left stick also works as the D-pad", isOn: $store.settings.leftStickAsDPad)
                 Toggle("Quit games with Select + Start", isOn: $store.settings.quitWithSelectStart)
+                Toggle("Save and load states with Select", isOn: $store.settings.stateHotkeys)
                 Picker("Game menu", selection: $store.settings.pauseMenu) {
                     ForEach(PauseMenuCombo.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
             } header: {
                 Text("In Games")
             } footer: {
-                Text("The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. Select + Start also quits DuckStation. Games save normally on the way out.")
+                Text("Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, R2 to fast-forward: in RetroArch, DuckStation and PCSX2, like Select + Start to quit. The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. Games save normally on the way out.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -135,6 +136,7 @@ struct ControllerSettingsView: View {
         }
         if settings.leftStickAsDPad { parts.append(String(localized: "Stick as D-pad")) }
         if !settings.quitWithSelectStart { parts.append(String(localized: "No quit combo")) }
+        if !settings.stateHotkeys { parts.append(String(localized: "No state hotkeys")) }
         return parts.formatted(.list(type: .and, width: .narrow))
     }
 }

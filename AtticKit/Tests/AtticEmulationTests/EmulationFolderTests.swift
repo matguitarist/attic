@@ -155,7 +155,7 @@ struct EmulationFolderTests {
     }
 
     @Test func defaultMappingWritesNoBinds() {
-        #expect(!folder.retroArchPathsConfig(for: .snes).contains("_btn"))
+        #expect(!folder.retroArchPathsConfig(for: .snes).contains("input_player1_a_btn"))
     }
 
     @Test func customMappingBindsEveryButtonOfEveryPort() {
@@ -240,6 +240,38 @@ struct EmulationFolderTests {
         ini = IniFile(contents: try String(contentsOf: pcsx2SettingsFile, encoding: .utf8))
         #expect(ini.value(section: "Pad1", key: "Cross") == "SDL-0/FaceSouth")
         #expect(ini.value(section: "Pad2", key: "Circle") == "SDL-1/FaceEast")
+    }
+
+    @Test func standaloneEmulatorsGetStateHotkeysOnSelect() throws {
+        _ = try folder.prepareStandaloneLaunch(of: EmulatorCatalog.duckStation, for: .psx)
+        var ini = IniFile(contents: try String(contentsOf: duckStationSettingsFile, encoding: .utf8))
+        #expect(ini.value(section: "Hotkeys", key: "SaveSelectedSaveState") == "SDL-0/Back & SDL-0/RightShoulder")
+        #expect(ini.value(section: "Hotkeys", key: "SelectNextSaveStateSlot") == "SDL-0/Back & SDL-0/DPadRight")
+        #expect(ini.value(section: "Hotkeys", key: "FastForward") == "SDL-0/Back & SDL-0/+RightTrigger")
+
+        // Turned off: Attic's bindings go, one the user changed stays.
+        ini.set(section: "Hotkeys", key: "LoadSelectedSaveState", value: "SDL-0/Guide")
+        try ini.contents.write(to: duckStationSettingsFile, atomically: true, encoding: .utf8)
+        _ = try folder.prepareStandaloneLaunch(of: EmulatorCatalog.duckStation, for: .psx, stateHotkeys: false)
+        ini = IniFile(contents: try String(contentsOf: duckStationSettingsFile, encoding: .utf8))
+        #expect(ini.value(section: "Hotkeys", key: "SaveSelectedSaveState") == nil)
+        #expect(ini.value(section: "Hotkeys", key: "LoadSelectedSaveState") == "SDL-0/Guide")
+        #expect(ini.value(section: "Hotkeys", key: "PowerOff") == "SDL-0/Back & SDL-0/Start", "the quit combo is its own setting")
+
+        _ = try folder.prepareStandaloneLaunch(of: EmulatorCatalog.pcsx2, for: .ps2)
+        let pcsx2 = IniFile(contents: try String(contentsOf: pcsx2SettingsFile, encoding: .utf8))
+        #expect(pcsx2.value(section: "Hotkeys", key: "SaveStateToSlot") == "SDL-0/Back & SDL-0/RightShoulder")
+        #expect(pcsx2.value(section: "Hotkeys", key: "HoldTurbo") == "SDL-0/Back & SDL-0/+RightTrigger")
+    }
+
+    @Test func retroArchGetsStateHotkeysOnSelect() {
+        let config = folder.retroArchPathsConfig(for: .snes, controller: .init())
+        #expect(config.contains("input_enable_hotkey_btn = \"2\""))
+        #expect(config.contains("input_save_state_btn = \"11\""))
+        #expect(config.contains("input_load_state_btn = \"10\""))
+        #expect(config.contains("input_hold_fast_forward_btn = \"13\""))
+        let off = folder.retroArchPathsConfig(for: .snes, controller: .init(stateHotkeys: false))
+        #expect(!off.contains("input_enable_hotkey_btn"))
     }
 
     private var pcsx2SettingsFile: URL {
