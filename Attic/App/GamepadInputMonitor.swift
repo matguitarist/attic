@@ -201,11 +201,11 @@ final class GamepadInputMonitor {
         gamepad.valueChangedHandler = { [weak self] gamepad, _ in
             MainActor.assumeIsolated { self?.updateDirections(from: gamepad) }
         }
-        // GameController names buttons by position (buttonA is always the
-        // bottom one, whatever its label), which is what `PhysicalButton`
-        // means too; the layout decides at press time which confirms.
-        for physical in PhysicalButton.allCases {
-            guard let button = Self.element(physical, of: gamepad) else { continue }
+        // ControllerKit names each input by where it sits, so on a Switch
+        // or 8BitDo pad, whose A macOS may report on the right, `bottom` is
+        // still the bottom button; the layout decides at press time which
+        // confirms.
+        for (physical, button) in PhysicalButton.inputs(of: controller) {
             button.pressedChangedHandler = { [weak self] _, _, pressed in
                 guard pressed else { return }
                 MainActor.assumeIsolated { self?.handlePress(physical) }
@@ -215,31 +215,9 @@ final class GamepadInputMonitor {
         refreshConnectedController()
     }
 
-    private static func element(_ physical: PhysicalButton, of gamepad: GCExtendedGamepad) -> GCControllerButtonInput? {
-        switch physical {
-        case .bottom: gamepad.buttonA
-        case .right: gamepad.buttonB
-        case .left: gamepad.buttonX
-        case .top: gamepad.buttonY
-        case .l1: gamepad.leftShoulder
-        case .r1: gamepad.rightShoulder
-        case .l2: gamepad.leftTrigger
-        case .r2: gamepad.rightTrigger
-        case .l3: gamepad.leftThumbstickButton
-        case .r3: gamepad.rightThumbstickButton
-        case .select: gamepad.buttonOptions
-        case .start: gamepad.buttonMenu
-        case .dpadUp: gamepad.dpad.up
-        case .dpadDown: gamepad.dpad.down
-        case .dpadLeft: gamepad.dpad.left
-        case .dpadRight: gamepad.dpad.right
-        case .home: gamepad.buttonHome
-        }
-    }
-
     private func handlePress(_ physical: PhysicalButton) {
         if let capture = buttonCapture {
-            guard NSApp.isActive else { return }
+            guard NSApp.isActive, PhysicalButton.mappable.contains(physical) else { return }
             buttonCapture = nil
             isCapturingButton = false
             capture(physical)
