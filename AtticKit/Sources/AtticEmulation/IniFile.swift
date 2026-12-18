@@ -43,6 +43,8 @@ public struct IniFile: Sendable, Equatable {
         }
     }
 
+    public func hasSection(_ section: String) -> Bool { sectionRange(section) != nil }
+
     // MARK: - Helpers
 
     /// Lines from the header up to (not including) the next header.

@@ -447,7 +447,7 @@ enum HelpTopic: String, CaseIterable, Identifiable {
                     String(localized: "Settings › Controller sets which button confirms: the bottom one (Xbox, PlayStation) or the right one (Nintendo, Switch). It applies to Attic, Cabinet Mode and RetroArch's menus.")
                 ]),
                 (String(localized: "In games"), [
-                    String(localized: "By default games use buttons by position, like the console's own pad. Button mapping changes which of your controller's buttons does what in RetroArch games, for every player, and for players 1 and 2 in DuckStation and PCSX2. Select + Start quits a game in RetroArch, DuckStation and PCSX2."),
+                    String(localized: "By default games use buttons by position, like the console's own pad. Button mapping changes which of your controller's buttons does what in RetroArch games, for every player, and for players 1 and 2 in DuckStation and PCSX2. Select + Start quits a game in RetroArch, DuckStation, PCSX2 and Dolphin. In Dolphin, the controller you used last is player 1."),
                     String(localized: "Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, or R2 to fast-forward."),
                     String(localized: "Save your setup as a profile to switch back to it later; profiles are kept in the Emulation folder.")
                 ]),

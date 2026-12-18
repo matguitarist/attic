@@ -330,8 +330,9 @@ public enum EmulatorCatalog {
         appBundleName: "Dolphin.app",
         executableRelativePath: "Contents/MacOS/Dolphin",
         // -b exits Dolphin when the game stops; -C overrides a setting for
-        // this run only, without saving it.
-        argumentTemplate: "-b -C Dolphin.Display.Fullscreen=True -e {romPath}",
+        // this run only, without saving it. Stopping doesn't ask first, so
+        // Select + Start quits at once.
+        argumentTemplate: "-b -C Dolphin.Display.Fullscreen=True -C Dolphin.Interface.ConfirmStop=False -e {romPath}",
         downloadURL: URL(string: "https://dolphin-emu.org/update/latest/beta/")!,
         archive: .dolphinReleaseFeed,
         homepageURL: URL(string: "https://dolphin-emu.org")!,

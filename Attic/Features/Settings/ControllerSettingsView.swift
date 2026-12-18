@@ -54,7 +54,7 @@ struct ControllerSettingsView: View {
             } header: {
                 Text("In Games")
             } footer: {
-                Text("Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, R2 to fast-forward: in RetroArch, DuckStation and PCSX2, like Select + Start to quit. The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. Games save normally on the way out.")
+                Text("Hold Select and press R1 to save a state, L1 to load it, Left or Right to change the slot, R2 to fast-forward: in RetroArch, DuckStation, PCSX2 and Dolphin, like Select + Start to quit. The left stick and game menu apply to RetroArch games; the game menu resumes, saves and loads states, and quits. Games save normally on the way out.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

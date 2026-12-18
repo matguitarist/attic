@@ -453,6 +453,11 @@ final class LaunchCoordinator {
                 )
                 if emulator.id == EmulatorCatalog.dolphin.id {
                     extraArguments = SystemSettingsSupport.dolphinArguments(systemSettings)
+                    try retroArchStore.emulationFolderStore.folder.prepareDolphinControllers(
+                        players: GamePlayers.sdlNames(),
+                        quitCombo: controllerSettingsStore.settings.quitWithSelectStart,
+                        stateHotkeys: controllerSettingsStore.settings.stateHotkeys
+                    )
                 } else if emulator.id == EmulatorCatalog.keisho.id {
                     extraArguments = try retroArchStore.emulationFolderStore.folder.keishoArguments(for: CanonicalSystemID(game.systemCanonicalID), romURL: game.romAbsoluteURL)
                 } else if emulator.id == EmulatorCatalog.ryujinx.id {
