@@ -3,6 +3,20 @@
     <channel>
         <title>Attic</title>
         <item>
+            <title>2.17.0</title>
+            <pubDate>Thu, 17 Dec 2026 21:57:41 -0500</pubDate>
+            <sparkle:version>65</sparkle:version>
+            <sparkle:shortVersionString>2.17.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Your controller's own buttons
+
+- Cabinet Mode and Settings show your controller's own buttons, and hints follow the controller you pick up.
+- Settings › Controllers lists your controllers with a picture of each and its battery, USB ones too.
+- Controller buttons are clean outlines that follow the text's color, so they show whole in light and dark mode.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/attic/releases/download/v2.17.0/Attic-2.17.0.zip" length="26973201" type="application/octet-stream" sparkle:edSignature="ueOP9yGy7OYZfw5P5OzkvpB7nrNCSBhJIAWgAB7qOmjb+Qzq7vh5iMM2Hm2M1aD8fI6hJd9BSBBhjT89SRPNBw=="/>
+        </item>
+        <item>
             <title>2.16.1</title>
             <pubDate>Fri, 11 Dec 2026 18:14:35 -0500</pubDate>
             <sparkle:version>64</sparkle:version>
