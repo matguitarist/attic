@@ -21,10 +21,12 @@ let package = Package(
         .package(url: "https://github.com/matguitarist/DownloadKit", from: "0.3.0"),
         .package(url: "https://github.com/matguitarist/FileKit", from: "0.3.0"),
         .package(url: "https://github.com/matguitarist/SteamKit", from: "0.2.0"),
-        .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0")
+        .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0"),
+        .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.5.0")
     ],
     targets: [
-        .target(name: "AtticModels", dependencies: [.product(name: "AchievementsKit", package: "AchievementsKit")]),
+        .target(name: "AtticModels", dependencies: [.product(name: "AchievementsKit", package: "AchievementsKit"),
+                                              .product(name: "ControllerKit", package: "ControllerKit")]),
         .target(name: "AtticPersistence", dependencies: ["AtticModels"]),
         .target(name: "AtticLibraryScanning", dependencies: ["AtticModels", .product(name: "PictureKit", package: "PictureKit"),
                                                      .product(name: "ProcessKit", package: "ProcessKit"),

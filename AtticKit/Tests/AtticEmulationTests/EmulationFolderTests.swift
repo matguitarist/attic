@@ -220,6 +220,32 @@ struct EmulationFolderTests {
         #expect(ini.value(section: "Pad1", key: "Square") == "SDL-0/RightShoulder")
     }
 
+    @Test func duckStationMapsPlayerTwoOnTheSecondController() throws {
+        _ = try folder.prepareStandaloneLaunch(of: EmulatorCatalog.duckStation, for: .psx, buttonMapping: .faceButtonsSwapped)
+        let ini = IniFile(contents: try String(contentsOf: duckStationSettingsFile, encoding: .utf8))
+        #expect(ini.value(section: "Pad2", key: "Type") == "AnalogController")
+        #expect(ini.value(section: "Pad2", key: "Cross") == "SDL-1/B")
+        #expect(ini.value(section: "Pad2", key: "LUp") == "SDL-1/-LeftY")
+    }
+
+    @Test func pcsx2FollowsTheMappingWithItsOwnButtonNames() throws {
+        _ = try folder.prepareStandaloneLaunch(of: EmulatorCatalog.pcsx2, for: .ps2, buttonMapping: .faceButtonsSwapped)
+        var ini = IniFile(contents: try String(contentsOf: pcsx2SettingsFile, encoding: .utf8))
+        #expect(ini.value(section: "Pad1", key: "Cross") == "SDL-0/FaceEast")
+        #expect(ini.value(section: "Pad1", key: "Circle") == "SDL-0/FaceSouth")
+        #expect(ini.value(section: "Pad2", key: "Cross") == "SDL-1/FaceEast")
+        #expect(ini.value(section: "Pad1", key: "L1") == "SDL-0/LeftShoulder")
+
+        _ = try folder.prepareStandaloneLaunch(of: EmulatorCatalog.pcsx2, for: .ps2, buttonMapping: .default)
+        ini = IniFile(contents: try String(contentsOf: pcsx2SettingsFile, encoding: .utf8))
+        #expect(ini.value(section: "Pad1", key: "Cross") == "SDL-0/FaceSouth")
+        #expect(ini.value(section: "Pad2", key: "Circle") == "SDL-1/FaceEast")
+    }
+
+    private var pcsx2SettingsFile: URL {
+        folder.root.appending(path: "Config/PCSX2/Library/Application Support/PCSX2/inis/PCSX2.ini")
+    }
+
     @Test func retroArchConfigParserUnquotesValues() {
         let parsed = EmulationFolder.parseRetroArchConfig("a = \"1\"\nb=\"two words\"\n# comment\n")
         #expect(parsed == ["a": "1", "b": "two words"])

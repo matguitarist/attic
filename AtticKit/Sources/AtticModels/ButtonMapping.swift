@@ -1,18 +1,22 @@
 import Foundation
+import ControllerKit
 
 /// A button on the player's controller, named by position so it means the
 /// same thing on every pad (Xbox's A, PlayStation's Cross and Switch's B
-/// are all `bottom`) — the way GameController reports them.
-public enum PhysicalButton: String, Sendable, Codable, CaseIterable, Hashable {
-    case bottom, right, left, top
-    case l1, r1, l2, r2, l3, r3
-    case select, start
-    case dpadUp, dpadDown, dpadLeft, dpadRight
+/// are all `bottom`). ControllerKit's type, under the name Attic's
+/// settings have always used: the raw values are the same.
+public typealias PhysicalButton = ControllerButton
+
+extension ControllerButton {
+    /// The buttons a game's button can be mapped to: every one but Home,
+    /// which macOS keeps for itself on most pads.
+    public static let mappable: [ControllerButton] = allCases.filter { $0 != .home }
 
     /// RetroArch's button number for it with the `mfi` (GameController)
     /// joypad driver, which numbers buttons by libretro's joypad IDs —
     /// `mfi_joypad.m` sets bit `RETRO_DEVICE_ID_JOYPAD_*` per element.
-    public var retroArchMFiIndex: Int {
+    /// Nil for Home, which has no libretro ID.
+    public var retroArchMFiIndex: Int? {
         switch self {
         case .bottom: 0
         case .left: 1
@@ -30,6 +34,7 @@ public enum PhysicalButton: String, Sendable, Codable, CaseIterable, Hashable {
         case .r2: 13
         case .l3: 14
         case .r3: 15
+        case .home: nil
         }
     }
 
@@ -48,10 +53,23 @@ public enum PhysicalButton: String, Sendable, Codable, CaseIterable, Hashable {
         case .r3: "RightStick"
         case .select: "Back"
         case .start: "Start"
+        case .home: "Guide"
         case .dpadUp: "DPadUp"
         case .dpadDown: "DPadDown"
         case .dpadLeft: "DPadLeft"
         case .dpadRight: "DPadRight"
+        }
+    }
+
+    /// PCSX2's name for it: the same as DuckStation's, but the face
+    /// buttons go by compass point (FaceSouth is the bottom one).
+    public var pcsx2Name: String {
+        switch self {
+        case .bottom: "FaceSouth"
+        case .right: "FaceEast"
+        case .left: "FaceWest"
+        case .top: "FaceNorth"
+        default: sdlName
         }
     }
 

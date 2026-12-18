@@ -233,6 +233,7 @@ final class GamepadInputMonitor {
         case .dpadDown: gamepad.dpad.down
         case .dpadLeft: gamepad.dpad.left
         case .dpadRight: gamepad.dpad.right
+        case .home: gamepad.buttonHome
         }
     }
 
@@ -330,13 +331,9 @@ final class GamepadInputMonitor {
     var confirmButtonSymbol: String { symbol(for: confirmButton) }
     var favoriteButtonSymbol: String { symbol(for: .top) }
 
-    private var confirmButton: PhysicalButton {
-        controllerSettingsStore.settings.layout == .classic ? .bottom : .right
-    }
+    private var confirmButton: PhysicalButton { controllerSettingsStore.settings.layout.confirm }
 
-    private var backButton: PhysicalButton {
-        controllerSettingsStore.settings.layout == .classic ? .right : .bottom
-    }
+    private var backButton: PhysicalButton { controllerSettingsStore.settings.layout.back }
 
     /// A made-up controller, for pictures of Cabinet Mode.
     func showSample(named name: String) {

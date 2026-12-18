@@ -1,15 +1,9 @@
 import Foundation
+import ControllerKit
 
-/// Which face button confirms — the one real difference between the two
-/// families of controllers people grow up with.
-public enum ButtonLayout: String, Sendable, Codable, CaseIterable {
-    /// Xbox / PlayStation: the bottom button (A / Cross) confirms, the
-    /// right one (B / Circle) goes back.
-    case classic
-    /// Nintendo / Switch: the right button confirms, the bottom one goes
-    /// back.
-    case nintendo
-}
+/// Which face button confirms: ControllerKit's, with the raw values
+/// Attic's settings have always saved.
+public typealias ButtonLayout = ControllerKit.ButtonLayout
 
 /// What opens RetroArch's menu during a game: resume, save and load
 /// states, quit.

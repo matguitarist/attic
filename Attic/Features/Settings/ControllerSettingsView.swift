@@ -160,7 +160,7 @@ private struct ButtonMappingSection: View {
                             Button("Cancel") { stopCapture() }
                         } else {
                             Picker(button.title, selection: binding(for: button)) {
-                                ForEach(PhysicalButton.allCases, id: \.self) { physical in
+                                ForEach(PhysicalButton.mappable, id: \.self) { physical in
                                     PadButtonLabel(button: physical, family: gamepad.padFamily)
                                         .tag(physical)
                                 }
@@ -184,7 +184,7 @@ private struct ButtonMappingSection: View {
         } header: {
             Text("Button Mapping")
         } footer: {
-            Text("Buttons are named like on a Super Nintendo pad, RetroArch's standard. By default games use buttons by position, like the console's own pad: on an Xbox-style pad, a Nintendo game's A is the right button. Applies to every player in RetroArch games, and to DuckStation. Changed buttons are shown in bold.")
+            Text("Buttons are named like on a Super Nintendo pad, RetroArch's standard. By default games use buttons by position, like the console's own pad: on an Xbox-style pad, a Nintendo game's A is the right button. Applies to every player in RetroArch games, and to players 1 and 2 in DuckStation and PCSX2. Changed buttons are shown in bold.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

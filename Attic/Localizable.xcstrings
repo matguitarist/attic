@@ -113,6 +113,7 @@
       }
     },
     "%@ / %@": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -4800,12 +4801,12 @@
         }
       }
     },
-    "Buttons are named like on a Super Nintendo pad, RetroArch's standard. By default games use buttons by position, like the console's own pad: on an Xbox-style pad, a Nintendo game's A is the right button. Applies to every player in RetroArch games, and to DuckStation. Changed buttons are shown in bold.": {
+    "Buttons are named like on a Super Nintendo pad, RetroArch's standard. By default games use buttons by position, like the console's own pad: on an Xbox-style pad, a Nintendo game's A is the right button. Applies to every player in RetroArch games, and to players 1 and 2 in DuckStation and PCSX2. Changed buttons are shown in bold.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les boutons sont nommés comme sur une manette Super Nintendo, la référence de RetroArch. Par défaut, les jeux utilisent les boutons selon leur position, comme sur la manette d’origine : sur une manette de type Xbox, le A d’un jeu Nintendo est le bouton de droite. S’applique à tous les joueurs dans les jeux RetroArch, et à DuckStation. Les boutons modifiés sont en gras."
+            "value": "Les boutons sont nommés comme sur une manette Super Nintendo, la référence de RetroArch. Par défaut, les jeux utilisent les boutons selon leur position, comme sur la manette d’origine : sur une manette de type Xbox, le A d’un jeu Nintendo est le bouton de droite. S’applique à tous les joueurs dans les jeux RetroArch, et aux joueurs 1 et 2 dans DuckStation et PCSX2. Les boutons modifiés sont en gras."
           }
         }
       }

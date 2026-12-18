@@ -97,13 +97,31 @@ public struct PortableHome: Sendable, Hashable {
     /// (only if still Attic's value) when it's turned off.
     public var quitComboSettings: [Setting] = []
 
-    /// Where the emulator keeps player 1's button bindings, so Attic's
-    /// button mapping can be applied to it. Keys are named by
-    /// `RetroPadButton.duckStationName`; values are `prefix` + the SDL
-    /// button name.
+    /// Where the emulator keeps its players' button bindings, so Attic's
+    /// button mapping can be applied to them: player N in `[PadN]`, on
+    /// SDL's controller N-1. Keys are named by
+    /// `RetroPadButton.duckStationName` (PCSX2 uses the same).
     public struct PadBindings: Sendable, Hashable {
-        public let section: String
-        public let prefix: String
+        /// How the emulator names a controller button in a binding.
+        public enum Names: Sendable, Hashable {
+            /// `SDL-0/A`
+            case duckStation
+            /// `SDL-0/FaceSouth`
+            case pcsx2
+        }
+        public let names: Names
+        public let players: ClosedRange<Int>
+
+        public init(names: Names, players: ClosedRange<Int>) {
+            self.names = names
+            self.players = players
+        }
+
+        public func section(player: Int) -> String { "Pad\(player)" }
+
+        public func binding(_ physical: PhysicalButton, player: Int) -> String {
+            "SDL-\(player - 1)/" + (names == .pcsx2 ? physical.pcsx2Name : physical.sdlName)
+        }
     }
     public var padBindings: PadBindings?
 }
@@ -251,7 +269,7 @@ public enum EmulatorCatalog {
                 // DuckStation chords use " & "; PowerOff in -batch mode exits.
                 .init("Hotkeys", "PowerOff", "SDL-0/Back & SDL-0/Start")
             ],
-            padBindings: .init(section: "Pad1", prefix: "SDL-0/")
+            padBindings: .init(names: .duckStation, players: twoPlayers)
         )
     )
 
@@ -263,10 +281,15 @@ public enum EmulatorCatalog {
     /// first SDL game controller (copied from a wizard-configured install).
     /// Attic skips the wizard, and without these the controller does
     /// nothing in game.
-    private static let duckStationControllerDefaults: [PortableHome.Setting] = [
-        .init("InputSources", "SDL", "true", onlyIfMissing: true),
-        .init("Pad1", "Type", "AnalogController", onlyIfMissing: true)
-    ] + [
+    private static let duckStationControllerDefaults: [PortableHome.Setting] =
+        [.init("InputSources", "SDL", "true", onlyIfMissing: true)] + twoPlayers.flatMap(duckStationPadDefaults)
+
+    /// The two controller ports: each player on their own SDL controller.
+    /// More would need the emulator's multitap.
+    static let twoPlayers = 1...2
+
+    private static func duckStationPadDefaults(player: Int) -> [PortableHome.Setting] {
+        [.init("Pad\(player)", "Type", "AnalogController", onlyIfMissing: true)] + [
         ("Up", "DPadUp"), ("Down", "DPadDown"), ("Left", "DPadLeft"), ("Right", "DPadRight"),
         ("Cross", "A"), ("Circle", "B"), ("Square", "X"), ("Triangle", "Y"),
         ("Select", "Back"), ("Start", "Start"), ("Analog", "Guide"),
@@ -276,7 +299,8 @@ public enum EmulatorCatalog {
         ("LUp", "-LeftY"), ("LDown", "+LeftY"), ("LLeft", "-LeftX"), ("LRight", "+LeftX"),
         ("RUp", "-RightY"), ("RDown", "+RightY"), ("RLeft", "-RightX"), ("RRight", "+RightX"),
         ("LargeMotor", "LargeMotor"), ("SmallMotor", "SmallMotor")
-    ].map { PortableHome.Setting("Pad1", $0.0, "SDL-0/\($0.1)", onlyIfMissing: true) }
+    ].map { PortableHome.Setting("Pad\(player)", $0.0, "SDL-\(player - 1)/\($0.1)", onlyIfMissing: true) }
+    }
 
     /// Triforce support was merged into mainline Dolphin, so the regular
     /// release runs both GameCube and Triforce games. No `portableHome`:
@@ -401,7 +425,8 @@ public enum EmulatorCatalog {
             quitComboSettings: [
                 // In -batch mode, shutting down exits PCSX2.
                 .init("Hotkeys", "ShutdownVM", "SDL-0/Back & SDL-0/Start")
-            ]
+            ],
+            padBindings: .init(names: .pcsx2, players: twoPlayers)
         )
     )
 
@@ -437,16 +462,18 @@ public enum EmulatorCatalog {
             ] + pcsx2ControllerDefaults,
             quitComboSettings: [
                 .init("Hotkeys", "ShutdownVM", "SDL-0/Back & SDL-0/Start")
-            ]
+            ],
+            padBindings: .init(names: .pcsx2, players: twoPlayers)
         )
     )
 
-    /// Player 1 on the first SDL controller (PCSX2's own defaults are
-    /// keyboard keys). PCSX2 names SDL buttons by position: FaceSouth is
-    /// A on an Xbox pad, Cross on a PlayStation one.
-    private static let pcsx2ControllerDefaults: [PortableHome.Setting] = [
-        .init("Pad1", "Type", "DualShock2", onlyIfMissing: true)
-    ] + [
+    /// Player 1 on the first SDL controller, player 2 on the second
+    /// (PCSX2's own defaults are keyboard keys). PCSX2 names SDL buttons
+    /// by position: FaceSouth is A on an Xbox pad, Cross on a PlayStation one.
+    private static let pcsx2ControllerDefaults = twoPlayers.flatMap(pcsx2PadDefaults)
+
+    private static func pcsx2PadDefaults(player: Int) -> [PortableHome.Setting] {
+        [.init("Pad\(player)", "Type", "DualShock2", onlyIfMissing: true)] + [
         ("Up", "DPadUp"), ("Down", "DPadDown"), ("Left", "DPadLeft"), ("Right", "DPadRight"),
         ("Cross", "FaceSouth"), ("Circle", "FaceEast"), ("Square", "FaceWest"), ("Triangle", "FaceNorth"),
         ("Select", "Back"), ("Start", "Start"), ("Analog", "Guide"),
@@ -456,7 +483,8 @@ public enum EmulatorCatalog {
         ("LUp", "-LeftY"), ("LDown", "+LeftY"), ("LLeft", "-LeftX"), ("LRight", "+LeftX"),
         ("RUp", "-RightY"), ("RDown", "+RightY"), ("RLeft", "-RightX"), ("RRight", "+RightX"),
         ("LargeMotor", "LargeMotor"), ("SmallMotor", "SmallMotor")
-    ].map { PortableHome.Setting("Pad1", $0.0, "SDL-0/\($0.1)", onlyIfMissing: true) }
+    ].map { PortableHome.Setting("Pad\(player)", $0.0, "SDL-\(player - 1)/\($0.1)", onlyIfMissing: true) }
+    }
 
     public static let rpcs3 = StandaloneEmulator(
         id: "rpcs3",

@@ -473,7 +473,7 @@ public struct EmulationFolder: Sendable, Hashable {
             if usesMFi, !mapping.isDefault {
                 for button in RetroPadButton.allCases {
                     let physical = mapping.physical(for: button)
-                    settings.append(("input_player\(port)_\(button.retroArchName)_btn", String(physical.retroArchMFiIndex)))
+                    settings.append(("input_player\(port)_\(button.retroArchName)_btn", physical.retroArchMFiIndex.map(String.init) ?? "nul"))
                     // L2/R2 are also bound to the triggers' analog axes by
                     // the autoconfig, and an unset axis bind falls back to
                     // it — so once moved off its trigger, that axis is
@@ -722,17 +722,18 @@ public struct EmulationFolder: Sendable, Hashable {
     /// and puts back the default bindings Attic replaced once it is again
     /// (unless the user rebound them in the emulator since).
     private func applyButtonMapping(_ mapping: ButtonMapping, to ini: inout IniFile, pad: PortableHome.PadBindings, emulatorID: String) throws {
-        func binding(_ physical: PhysicalButton) -> String { pad.prefix + physical.sdlName }
-        let desired: [(key: String, value: String)] = mapping.isDefault ? [] : RetroPadButton.allCases.map {
-            ("\(pad.section)/\($0.duckStationName)", binding(mapping.physical(for: $0)))
-        }
+        var desired: [(key: String, value: String)] = []
         var current: [String: String] = [:]
-        for button in RetroPadButton.allCases {
-            current["\(pad.section)/\(button.duckStationName)"] = ini.value(section: pad.section, key: button.duckStationName)
+        var defaults: [String: String] = [:]
+        for player in pad.players {
+            let section = pad.section(player: player)
+            for button in RetroPadButton.allCases {
+                let key = "\(section)/\(button.duckStationName)"
+                if !mapping.isDefault { desired.append((key, pad.binding(mapping.physical(for: button), player: player))) }
+                current[key] = ini.value(section: section, key: button.duckStationName)
+                defaults[key] = pad.binding(button.defaultPhysical, player: player)
+            }
         }
-        let defaults = Dictionary(uniqueKeysWithValues: RetroPadButton.allCases.map {
-            ("\(pad.section)/\($0.duckStationName)", binding($0.defaultPhysical))
-        })
         let result = OwnedSettings.reconcile(
             desired: desired,
             previouslyWritten: readOwnedSettings(emulatorID) ?? [:],

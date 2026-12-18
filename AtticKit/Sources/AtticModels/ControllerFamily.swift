@@ -1,4 +1,5 @@
 import Foundation
+import ControllerKit
 
 /// The kind of controller, for drawing its buttons as they're printed on
 /// it: A on an Xbox pad, Cross on a PlayStation one, B on a Switch one —
@@ -15,17 +16,13 @@ public enum ControllerFamily: String, Sendable, Codable, CaseIterable, Hashable 
     /// Guessed from what the controller calls itself. Anything unknown
     /// gets Xbox's buttons, the layout most pads copy.
     public static func detect(name: String?, category: String? = nil) -> ControllerFamily {
-        let text = [name, category].compactMap { $0?.lowercased() }.joined(separator: " ")
-        func has(_ words: String...) -> Bool { words.contains { text.contains($0) } }
-        // 8BitDo first: their pads often call themselves "Pro Controller"
-        // or "Xbox" too, depending on the mode they're in.
-        if has("8bitdo") { return .eightBitDo }
-        if has("stadia") { return .stadia }
-        if has("dualsense", "dualshock", "playstation", "ps4", "ps5", "sony") { return .playStation }
-        // Sony's own name for the DualShock 4 over USB.
-        if text.hasPrefix("wireless controller") { return .playStation }
-        if has("nintendo", "switch", "joy-con", "pro controller", "gamecube") { return .nintendo }
-        return .xbox
+        switch ControllerKit.ControllerFamily.detect(name: name, category: category) {
+        case .xbox: .xbox
+        case .playStation, .playStation5: .playStation
+        case .nintendo: .nintendo
+        case .stadia: .stadia
+        case .eightBitDo: .eightBitDo
+        }
     }
 
     /// The SF Symbol for the pad called `name`. Pads with Xbox's buttons
@@ -101,12 +98,13 @@ public enum ControllerFamily: String, Sendable, Codable, CaseIterable, Hashable 
         case (_, .dpadDown): "dpad.down.filled"
         case (_, .dpadLeft): "dpad.left.filled"
         case (_, .dpadRight): "dpad.right.filled"
+        case (_, .home): "house.circle.fill"
         }
     }
 
     /// The Cabinet Mode key that does what `physical` does on a pad.
     private static func keyboardGlyph(for physical: PhysicalButton, layout: ButtonLayout) -> ButtonGlyph {
-        let confirm: PhysicalButton = layout == .classic ? .bottom : .right
+        let confirm = layout.confirm
         switch physical {
         case confirm: return .symbol("return")
         case .bottom, .right: return .symbol("escape")
@@ -118,7 +116,7 @@ public enum ControllerFamily: String, Sendable, Codable, CaseIterable, Hashable 
         case .l2: return .key("[")
         case .r2: return .key("]")
         case .l1, .r1: return .key("Tab")
-        case .l3: return .key("—")
+        case .l3, .home: return .key("—")
         case .dpadUp: return .symbol("arrowtriangle.up.square.fill")
         case .dpadDown: return .symbol("arrowtriangle.down.square.fill")
         case .dpadLeft: return .symbol("arrowtriangle.left.square.fill")
