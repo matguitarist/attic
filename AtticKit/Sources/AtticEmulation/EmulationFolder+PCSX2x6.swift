@@ -148,8 +148,11 @@ extension EmulationFolder {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let image = folder.appending(path: file)
         if !FileManager.default.fileExists(atPath: image.path) {
-            guard let data = Namco2x6.run("/usr/bin/unzip", ["-p", zip.path, file]), !data.isEmpty else { throw PCSX2x6Error.noBIOS(bios) }
-            try data.write(to: image)
+            guard (try? Zip.extractSync(file, from: zip, to: image)) != nil,
+                  ((try? image.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0) > 0 else {
+                try? FileManager.default.removeItem(at: image)
+                throw PCSX2x6Error.noBIOS(bios)
+            }
         }
         let settingsFile = pcsx2x6Home.appending(path: EmulatorCatalog.pcsx2x6.portableHome!.settingsRelativePath)
         try FileManager.default.createDirectory(at: settingsFile.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -164,13 +167,12 @@ extension EmulationFolder {
         let archive = pcsx2x6Home.appending(path: ".template.7z")
         let staging = pcsx2x6Home.appending(path: ".template", directoryHint: .isDirectory)
         try? fileManager.removeItem(at: staging)
-        try fileManager.createDirectory(at: staging, withIntermediateDirectories: true)
         defer {
             try? fileManager.removeItem(at: archive)
             try? fileManager.removeItem(at: staging)
         }
         try Data(contentsOf: Namco2x6.templateURL).write(to: archive)
-        guard Namco2x6.run("/usr/bin/bsdtar", ["-xf", archive.path, "-C", staging.path]) != nil,
+        guard (try? AnyArchive.unpackSync(archive, into: staging, replacing: true, replaced: .delete)) != nil,
               fileManager.fileExists(atPath: staging.appending(path: "system2x6_games").path) else {
             throw PCSX2x6Error.noTemplate("PCSX2x6")
         }

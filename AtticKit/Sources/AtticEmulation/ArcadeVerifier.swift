@@ -1,6 +1,5 @@
 import Foundation
 import ArchiveKit
-import ProcessKit
 import AtticModels
 import AtticLibraryScanning
 
@@ -284,11 +283,13 @@ public struct ArcadeVerifier: Sendable {
         var xml = file
         var temporary: URL?
         if isArcadeZip(file) {
-            // MAME's list unpacks to some 300 MB: read as a stream from a
-            // temporary file rather than into memory.
+            // MAME's list unpacks to some 300 MB: extract to a temporary file
+            // rather than holding it in memory.
+            guard let opened = try? Zip.open(file),
+                  let entry = opened.entries.first(where: { !$0.isDirectory && !$0.isMacMetadata }) else { return nil }
             let out = FileManager.default.temporaryDirectory.appending(path: "attic-\(UUID().uuidString).xml")
             temporary = out
-            guard (try? Shell.runSync("/usr/bin/unzip", ["-p", file.path], options: Shell.Options(stdout: .file(out), stderr: .discard))) != nil else {
+            guard (try? opened.extractSync(entry, to: out)) != nil else {
                 try? FileManager.default.removeItem(at: out)
                 return nil
             }

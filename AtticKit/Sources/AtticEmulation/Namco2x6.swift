@@ -1,5 +1,5 @@
+import ArchiveKit
 import Foundation
-import ProcessKit
 
 /// Namco System 246, 256 and Super 256 games, as MAME romsets: `soulclb2.zip`
 /// holds the security dongle (`sc23vera.ic002` and its spare area
@@ -124,15 +124,15 @@ public enum Namco2x6 {
 
     /// The dongle card of the set in `zip`, or nil when it has none.
     public static func card(fromSet zip: URL) -> Data? {
-        guard let listing = run("/usr/bin/zipinfo", ["-s", zip.path]) else { return nil }
-        // "-rw-a--     2.0 fat  8388608 b- defX 96-Dec-24 23:32 sc23vera.ic002"
+        guard let opened = try? Zip.open(zip) else { return nil }
         var names: [String: Int] = [:]
-        for line in String(decoding: listing, as: UTF8.self).split(separator: "\n") {
-            let fields = line.split(separator: " ", maxSplits: 8, omittingEmptySubsequences: true)
-            guard fields.count == 9, let size = Int(fields[3]) else { continue }
-            names[String(fields[8])] = size
+        for entry in opened.entries where !entry.isDirectory && names[entry.name] == nil {
+            names[entry.name] = Int(clamping: entry.size)
         }
-        return card(names: names) { run("/usr/bin/unzip", ["-p", zip.path, $0]) }
+        return card(names: names) { name in
+            guard let entry = opened.entry(named: name) else { return nil }
+            return try? opened.readSync(entry, limit: cardSize)
+        }
     }
 
     // MARK: - Media
@@ -151,10 +151,5 @@ public enum Namco2x6 {
             }
         }
         return nil
-    }
-
-    static func run(_ executable: String, _ arguments: [String]) -> Data? {
-        guard let output = try? Shell.runSync(executable, arguments, options: Shell.Options(stderr: .discard)), output.succeeded else { return nil }
-        return output.stdout
     }
 }

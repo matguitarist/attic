@@ -1,3 +1,4 @@
+import ArchiveKit
 import Foundation
 import AtticModels
 
@@ -69,8 +70,13 @@ extension EmulationFolder {
         let needed = Self.chihiroROMs.map(\.files)
         let present = { needed.allSatisfy { $0.contains { fileManager.fileExists(atPath: folder.appending(path: $0).path) } } }
         guard !present() else { return }
-        if let zip = firstFile(named: "chihiro.zip", in: ["mame/bios", "mame", ""]) {
-            _ = Namco2x6.run("/usr/bin/unzip", ["-o", "-j", "-q", zip.path, "-d", folder.path])
+        if let zip = firstFile(named: "chihiro.zip", in: ["mame/bios", "mame", ""]), let opened = try? Zip.open(zip) {
+            var wanted: [String: URL] = [:]
+            for entry in opened.entries where !entry.isDirectory && !entry.isMacMetadata {
+                let name = (entry.name as NSString).lastPathComponent
+                if !name.isEmpty, wanted[entry.name] == nil { wanted[entry.name] = folder.appending(path: name) }
+            }
+            if !wanted.isEmpty { try? Zip.extractSync(wanted, from: zip) }
         } else {
             for file in needed.flatMap({ $0 }) {
                 if let loose = firstFile(named: file, in: ["chihiro", ""]), !fileManager.fileExists(atPath: folder.appending(path: file).path) {
