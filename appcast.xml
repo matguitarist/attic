@@ -3,6 +3,21 @@
     <channel>
         <title>Attic</title>
         <item>
+            <title>2.19.0</title>
+            <pubDate>Mon, 21 Dec 2026 18:30:04 -0500</pubDate>
+            <sparkle:version>67</sparkle:version>
+            <sparkle:shortVersionString>2.19.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Pick a shader by its picture
+
+- The shader library opens on a short list of recommended shaders, each with an example picture and a line on what it looks like.
+- Handheld systems see handheld screens first; consoles and arcade systems see TVs and monitors first.
+- You can look at the examples before downloading the shader pack.
+- Every other shader is still there, by folder and in the search.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/attic/releases/download/v2.19.0/Attic-2.19.0.zip" length="27780554" type="application/octet-stream" sparkle:edSignature="ocr+NB5ufEEd0/kKaIpiIU2lT2669WMaXAC4aTTAvh8NGumhQ25ViXAzbOa53HXv6kz4NrsRLOvibBH/LWO+BQ=="/>
+        </item>
+        <item>
             <title>2.18.0</title>
             <pubDate>Mon, 21 Dec 2026 14:38:04 -0500</pubDate>
             <sparkle:version>66</sparkle:version>
