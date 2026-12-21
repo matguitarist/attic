@@ -26,7 +26,7 @@ packages:
     from: 0.3.0
   FileKit:
     url: https://github.com/matguitarist/FileKit
-    from: 0.3.0
+    from: 0.4.0
   AchievementsKit:
     url: https://github.com/matguitarist/AchievementsKit
     from: 0.2.0

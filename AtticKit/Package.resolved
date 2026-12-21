@@ -1,5 +1,5 @@
 {
-  "originHash" : "a5672af6e8ada5cba6471ac07cb60ee14c146866fe1833dfbc0622d76df56eed",
+  "originHash" : "d15dbab50204146166772d9e2899a3820789d407fc61209640733c7ffa74d1ec",
   "pins" : [
     {
       "identity" : "achievementskit",
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/FileKit",
       "state" : {
-        "revision" : "a1d2ddaa4ab56289324d0982d44b2c85932fec96",
-        "version" : "0.3.0"
+        "revision" : "1085d826fc60587c87300dc3314ac154e54643b8",
+        "version" : "0.4.0"
       }
     },
     {
@@ -62,15 +62,6 @@
       "state" : {
         "revision" : "2b02ec8881bfa9e9c2adda29c9d6131e970cb16d",
         "version" : "0.3.0"
-      }
-    },
-    {
-      "identity" : "sparkle",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/sparkle-project/Sparkle",
-      "state" : {
-        "revision" : "eef1a539a373c1f1a320624b1130fc5de7b2e100",
-        "version" : "2.10.0"
       }
     },
     {

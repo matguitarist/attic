@@ -19,7 +19,7 @@ let package = Package(
         .package(url: "https://github.com/matguitarist/ProcessKit", from: "0.3.0"),
         .package(url: "https://github.com/matguitarist/ArchiveKit", from: "0.3.1"),
         .package(url: "https://github.com/matguitarist/DownloadKit", from: "0.3.0"),
-        .package(url: "https://github.com/matguitarist/FileKit", from: "0.3.0"),
+        .package(url: "https://github.com/matguitarist/FileKit", from: "0.4.0"),
         .package(url: "https://github.com/matguitarist/SteamKit", from: "0.2.0"),
         .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0"),
         .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.8.0")
