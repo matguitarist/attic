@@ -1,5 +1,5 @@
 {
-  "originHash" : "3b869f9c05787fd1959780462132fb87898d02197a1e474bd32e7db5d309971f",
+  "originHash" : "417616ab055617caf5d40d280a6fece337626ea5a5a75a626127a2a0ce49ca81",
   "pins" : [
     {
       "identity" : "achievementskit",
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/PictureKit",
       "state" : {
-        "revision" : "208ea52bdab5026ef55fd82fc1e7a6cb75a3c6ab",
-        "version" : "0.3.0"
+        "revision" : "8e4b8a781d84e0cf351c1e3d1a4b76677b84dd3a",
+        "version" : "0.4.0"
       }
     },
     {
