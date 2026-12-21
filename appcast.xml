@@ -3,6 +3,23 @@
     <channel>
         <title>Attic</title>
         <item>
+            <title>2.18.0</title>
+            <pubDate>Mon, 21 Dec 2026 14:38:04 -0500</pubDate>
+            <sparkle:version>66</sparkle:version>
+            <sparkle:shortVersionString>2.18.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Controllers across Dolphin, PCSX2 and DuckStation
+
+- Controllers now work in Dolphin, with each player's GameCube pad and Select hotkeys to quit and save states.
+- Hold Select to save and load states, change slots and fast-forward in RetroArch, DuckStation and PCSX2.
+- Your button mapping now applies in PCSX2, player 2 gets a controller in DuckStation and PCSX2, and DuckStation and PCSX2 always make the controller you used last player 1.
+- Switch and 8BitDo pads confirm and go back with the right buttons in the library and Cabinet Mode.
+- Settings › Controls is laid out with Controllers, Buttons and Attic's own options.
+- Namco 2x6, arcade DAT verification, PCSX2x6 and xemu Chihiro archives now unpack and read through ArchiveKit.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/attic/releases/download/v2.18.0/Attic-2.18.0.zip" length="27121466" type="application/octet-stream" sparkle:edSignature="0aPP/2Vzm/Rtx5bB4AmZoBOphl6svHyBAEw6HgsweMDX8Xd3Sp6NpGXsRVHZhNqB+aM9+FLLyxWmbiJhOGVOBg=="/>
+        </item>
+        <item>
             <title>2.17.0</title>
             <pubDate>Thu, 17 Dec 2026 21:57:41 -0500</pubDate>
             <sparkle:version>65</sparkle:version>
