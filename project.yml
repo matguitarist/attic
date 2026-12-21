@@ -47,10 +47,15 @@ targets:
           - "Attic.entitlements"
           - "Info.plist"
           - "Resources/AppIcon.icon"
+          - "Resources/ShaderExamples"
       # One file to Xcode (an Icon Composer document), not a folder of
       # loose resources.
       - path: Attic/Resources/AppIcon.icon
         type: file
+        buildPhase: resources
+      # The shader library's example pictures (tools/shader-examples.sh).
+      - path: Attic/Resources/ShaderExamples
+        type: folder
         buildPhase: resources
       # What's New: release-notes/<version>.md, bundled as Resources/release-notes.
       - path: release-notes

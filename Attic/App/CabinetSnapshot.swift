@@ -67,6 +67,9 @@ enum CabinetSnapshot {
             if themeIDs == nil || themeIDs?.contains("controller") == true {
                 try controllers(seed, into: folder)
             }
+            if themeIDs == nil || themeIDs?.contains("shaders") == true {
+                try shaderLibrary(into: folder)
+            }
             if themeIDs == nil || themeIDs?.contains("marquee") == true {
                 try marquees(seed, into: folder)
             }
@@ -102,6 +105,30 @@ enum CabinetSnapshot {
         try capture(ControllerSettingsView().environment(pads[0]).environment(seed.controllerSettings),
                     to: settings, size: CGSize(width: 620, height: 1500))
         print(settings.path)
+    }
+
+    /// The shader library before the pack is downloaded, for a console and
+    /// for a handheld, then with a made-up pack, in a scratch Emulation folder.
+    private static func shaderLibrary(into folder: URL) throws {
+        let scratch = URL(fileURLWithPath: NSTemporaryDirectory()).appending(path: "Attic-snapshot-shaders", directoryHint: .isDirectory)
+        let defaults = UserDefaults(suiteName: "com.attic.snapshot") ?? .standard
+        let store = EmulationFolderStore(userDefaults: defaults, romsRoots: [scratch.appending(path: "ROMs")])
+        let pack = store.folder.retroArchShadersDirectory
+        for (name, isHandheld) in [("shaders-console", false), ("shaders-handheld", true), ("shaders-pack", false)] {
+            try? FileManager.default.removeItem(at: pack)
+            if name == "shaders-pack" {
+                for shader in RecommendedShader.allCases {
+                    let preset = pack.appending(path: shader.rawValue)
+                    try FileManager.default.createDirectory(at: preset.deletingLastPathComponent(), withIntermediateDirectories: true)
+                    try Data().write(to: preset)
+                }
+            }
+            let file = folder.appending(path: "\(name).png")
+            try capture(ShaderLibraryView(isHandheld: isHandheld) { _ in }
+                .background(Color(nsColor: .windowBackgroundColor))
+                .environment(ShaderPackStore(emulationFolderStore: store)), to: file, size: CGSize(width: 680, height: 660))
+            print(file.path)
+        }
     }
 
     /// The marquee screen in each of its states, and with a theme that

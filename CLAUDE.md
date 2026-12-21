@@ -20,6 +20,7 @@ Shared rules for how every project is laid out and named:
 - Tests: `swift test --package-path AtticKit --scratch-path ~/Library/Developer/Attic/test-build`.
 - Cabinet Mode pictures: `tools/snap.sh` (after `./build.sh`) writes `/tmp/Attic-shots/<theme>-<art>.png` for every built-in theme from a made-up library in /tmp; `ATTIC_SNAPSHOT_THEMES` and `ATTIC_SNAPSHOT_ARTS` narrow it. It never opens the real library. Look at them after any Cabinet change.
 - Controllers: `ATTIC_SNAPSHOT_THEMES=controller APP_SNAPSHOT=1 APP_SNAPSHOT_CONTROLLER="Pro Controller;Stadia Controller" tools/snap.sh` draws the hints for each kind of controller and Settings › Controller. ControllerKit draws the buttons (`Attic/App/ControllerArt.swift`); Attic reads the presses itself, so never call `startWatchingPresses()` there.
+- Shader examples: `tools/shader-examples.sh <shaders_slang folder>` after changing `RecommendedShader.swift`; RetroArch draws them. `ATTIC_SNAPSHOT_THEMES=shaders tools/snap.sh` shows the shader library.
 - App icon: `Attic/Resources/AppIcon.icon` (Icon Composer, SVG layers; Xcode compiles it). `tools/icon_review.sh` renders every look into `/tmp/Attic-icon.png`.
 - After changing user-visible text: `tools/sync-strings.sh`, then commit the updated catalogs.
 - Release: `tools/release.sh <version>` (settings in `release.conf`). Use the mac-release skill.

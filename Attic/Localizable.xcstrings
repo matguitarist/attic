@@ -3398,6 +3398,16 @@
         }
       }
     },
+    "A thin grid between pixels, with softer colors.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fine grille entre les pixels, avec des couleurs plus douces."
+          }
+        }
+      }
+    },
     "A to confirm, B to cancel": {
       "localizations": {
         "fr": {
@@ -3951,6 +3961,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toutes les versions"
+          }
+        }
+      }
+    },
+    "All Shaders": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les shaders"
           }
         }
       }
@@ -5528,6 +5548,26 @@
         }
       }
     },
+    "Classic CRT": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran cathodique classique"
+          }
+        }
+      }
+    },
+    "Clean pixels": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans effet d’écran"
+          }
+        }
+      }
+    },
     "Clear": {
       "localizations": {
         "fr": {
@@ -5644,6 +5684,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collections"
+          }
+        }
+      }
+    },
+    "Color LCD": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran LCD couleur"
           }
         }
       }
@@ -6466,12 +6516,42 @@
         }
       }
     },
+    "Crisp, even pixels at any window size, and nothing else.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des pixels nets et réguliers à toutes les tailles de fenêtre, sans autre effet."
+          }
+        }
+      }
+    },
+    "Curved CRT": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran cathodique courbé"
+          }
+        }
+      }
+    },
     "Curved CRT TV": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Téléviseur CRT bombé"
+          }
+        }
+      }
+    },
+    "Curved and blurry, with colors that bleed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courbé et flou, avec des couleurs qui bavent."
           }
         }
       }
@@ -6642,6 +6722,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sombre"
+          }
+        }
+      }
+    },
+    "Dark scanlines on a curved tube.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des lignes de balayage sombres sur un tube courbé."
           }
         }
       }
@@ -7092,6 +7182,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminé"
+          }
+        }
+      }
+    },
+    "Dot matrix": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matrice de points"
           }
         }
       }
@@ -7756,6 +7856,16 @@
         }
       }
     },
+    "Every phosphor dot shows. Best on a 4K screen and a fast Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque point de phosphore est visible. Idéal sur un écran 4K et un Mac rapide."
+          }
+        }
+      }
+    },
     "Every system has an emulator": {
       "localizations": {
         "fr": {
@@ -7812,6 +7922,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout est déjà en place."
+          }
+        }
+      }
+    },
+    "Example of %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exemple : %@"
           }
         }
       }
@@ -8078,6 +8198,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "En chercher un meilleur"
+          }
+        }
+      }
+    },
+    "Fine scanlines with a soft glow.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De fines lignes de balayage avec un léger halo."
           }
         }
       }
@@ -8481,6 +8611,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Illustration des jeux"
+          }
+        }
+      }
+    },
+    "Game Boy Pocket": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Boy Pocket"
           }
         }
       }
@@ -8975,6 +9115,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couleurs de l’écran portable"
+          }
+        }
+      }
+    },
+    "Handheld screens": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrans de console portable"
           }
         }
       }
@@ -10275,6 +10425,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clair"
+          }
+        }
+      }
+    },
+    "Light CRT": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran cathodique léger"
           }
         }
       }
@@ -12174,6 +12334,16 @@
         }
       }
     },
+    "Old TV": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vieux téléviseur"
+          }
+        }
+      }
+    },
     "On": {
       "localizations": {
         "fr": {
@@ -13024,6 +13194,16 @@
         }
       }
     },
+    "Professional monitor": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moniteur professionnel"
+          }
+        }
+      }
+    },
     "Profile": {
       "localizations": {
         "fr": {
@@ -13540,6 +13720,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rouge"
+          }
+        }
+      }
+    },
+    "Red, green and blue stripes, like a Game Boy Advance up close.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des bandes rouges, vertes et bleues, comme une Game Boy Advance vue de près."
+          }
+        }
+      }
+    },
+    "Redraws jagged edges as smooth shapes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redessine les bords crénelés en formes lisses."
           }
         }
       }
@@ -14583,6 +14783,16 @@
         }
       }
     },
+    "Scanlines and a fine color mask. A good first choice.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des lignes de balayage et un fin masque de couleur. Un bon premier choix."
+          }
+        }
+      }
+    },
     "Scanning…": {
       "localizations": {
         "fr": {
@@ -14986,6 +15196,16 @@
         }
       }
     },
+    "Select a shader to see an example.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un shader pour voir un exemple."
+          }
+        }
+      }
+    },
     "Select inserts a coin, Start starts the game.": {
       "localizations": {
         "fr": {
@@ -15163,6 +15383,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shaders"
+          }
+        }
+      }
+    },
+    "Shaders need RetroArch’s shader pack.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les shaders nécessitent le pack de shaders de RetroArch."
+          }
+        }
+      }
+    },
+    "Shades of gray-green, for original Game Boy games.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des nuances de gris-vert, pour les jeux Game Boy d’origine."
           }
         }
       }
@@ -15553,6 +15793,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Petit : %1$lld × %2$lld"
+          }
+        }
+      }
+    },
+    "Smooth edges": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contours lisses"
+          }
+        }
+      }
+    },
+    "Soft CRT": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran cathodique doux"
           }
         }
       }
@@ -15988,6 +16248,16 @@
         }
       }
     },
+    "Subtle scanlines, easy on slower Macs.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des lignes de balayage discrètes, qui ménagent les Mac moins rapides."
+          }
+        }
+      }
+    },
     "Super Mario, Mario Bros": {
       "localizations": {
         "fr": {
@@ -16175,6 +16445,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Systèmes"
+          }
+        }
+      }
+    },
+    "TVs and arcade monitors": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléviseurs et bornes d’arcade"
           }
         }
       }

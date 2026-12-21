@@ -139,9 +139,10 @@ Status: done
 
 ### S-016 Pick a shader per system
 As the user, I choose a retro look (or None) for each system, from the shader library or my own files.
-Screens: Settings/ShadersSection, Library/SystemSettingsView
+Screens: Settings/ShaderLibraryView, Settings/ShadersSection, Library/SystemSettingsView
 Acceptance:
 - [manual] Each setting names what Default means for that system.
+- [unit] The shader library opens on a short recommended list, a handheld's own looks first for a handheld; each has an example picture (`tools/shader-examples.sh`).
 Status: done
 
 ### S-017 Earn RetroAchievements

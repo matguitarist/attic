@@ -137,6 +137,24 @@ struct ShaderLibraryTests {
         #expect(groups[3].presets.first?.name == "crt-plus-signal/my-preset")
     }
 
+    @Test func recommendedShadersAreThoseInThePackAHandheldsFirst() {
+        let all = RecommendedShader.suggestions(in: [], forHandheld: false)
+        #expect(all.flatMap(\.shaders).count == RecommendedShader.allCases.count)
+        #expect(all.first?.kind == .tv)
+        #expect(RecommendedShader.suggestions(in: [], forHandheld: true).first?.kind == .handheld)
+        // An older pack without the others.
+        let pack = [ShaderPresetGroup(folder: "crt", presets: [ShaderPreset(relativePath: "crt/crt-geom.slangp")])]
+        #expect(RecommendedShader.suggestions(in: pack, forHandheld: true).flatMap(\.shaders) == [.curvedCRT])
+    }
+
+    @Test func everyRecommendedShaderHasAnExamplePicture() {
+        let examples = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appending(path: "Attic/Resources/ShaderExamples")
+        for shader in RecommendedShader.allCases {
+            #expect(FileManager.default.fileExists(atPath: examples.appending(path: "\(shader.exampleName).heic").path), "\(shader): run tools/shader-examples.sh")
+        }
+    }
+
     @Test func anUpdateNeedsANewerCommitThatsBeenBuilt() {
         let installed = Date(timeIntervalSince1970: 1000)
         #expect(ShaderPackUpdateChecker.isUpdateAvailable(installedBuild: installed, latestCommit: Date(timeIntervalSince1970: 2000), latestBuild: Date(timeIntervalSince1970: 3000)))

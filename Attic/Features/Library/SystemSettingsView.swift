@@ -100,7 +100,7 @@ struct SystemSettingsView: View {
         .frame(width: 520, height: 620)
         .removeSystemConfirmation($systemToRemove) { dismiss() }
         .sheet(isPresented: $isBrowsingShaders) {
-            ShaderLibraryView { preset in
+            ShaderLibraryView(isHandheld: SystemTaxonomy.definition(for: system.systemID)?.category == .handheld) { preset in
                 settings.shaderPreset = preset.relativePath
                 settings.look = nil
             }
