@@ -1,5 +1,7 @@
 # Attic
 
+> [Version française](README.fr.md)
+
 A native macOS front end for your retro game library.
 
 Point Attic at a ROMs folder organized the way Batocera, RetroBat or ES-DE do
@@ -22,6 +24,11 @@ standalone emulator.
 - **Controllers**: one button mapping applied across emulators.
 
 Attic never downloads BIOS files; it only checks the ones you provide.
+
+<p>
+  <img src="docs/screenshots/cabinet-shelf.webp" width="49%" alt="Attic Cabinet Mode shelf theme">
+  <img src="docs/screenshots/cabinet-unboxed.webp" width="49%" alt="Attic Cabinet Mode unboxed theme">
+</p>
 
 ## Requirements
 
