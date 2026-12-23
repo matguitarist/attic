@@ -3,6 +3,17 @@
     <channel>
         <title>Attic</title>
         <item>
+            <title>2.19.1</title>
+            <pubDate>Wed, 23 Dec 2026 10:33:04 -0500</pubDate>
+            <sparkle:version>68</sparkle:version>
+            <sparkle:shortVersionString>2.19.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[- Updated shared Mac kits (AchievementsKit 0.3.0, ArchiveKit 0.4.0, ControllerKit 0.9.0, DownloadKit 0.5.0, FileKit 0.5.0, PictureKit 0.5.0, ProcessKit 0.5.0, SteamKit 0.4.0).
+- Improved 8BitDo Xbox-edition controller detection, Steam bundle discovery, RetroAchievements caching/retries, and `kqueue`-backed subprocess handling.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/attic/releases/download/v2.19.1/Attic-2.19.1.zip" length="28488303" type="application/octet-stream" sparkle:edSignature="mb0BxQOmPDcG8G9LwhtH2lkKKAzW3CfuBIGpG3NHec8gDRk5YFQISjcQ2TI6JZFIWDNVFuVRPBkWNbifR0SHBQ=="/>
+        </item>
+        <item>
             <title>2.19.0</title>
             <pubDate>Mon, 21 Dec 2026 18:30:04 -0500</pubDate>
             <sparkle:version>67</sparkle:version>
