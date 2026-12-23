@@ -12,7 +12,7 @@ struct ControllerFamilyTests {
         ("Pro Controller", .nintendo),
         ("Joy-Con (L/R)", .nintendo),
         ("8BitDo Pro 2", .eightBitDo),
-        ("8BitDo Ultimate Wireless / Pro 2 Wired Controller for Xbox", .eightBitDo),
+        ("8BitDo Ultimate Wireless / Pro 2 Wired Controller for Xbox", .xbox),
         ("Stadia Controller rev. A", .stadia),
     ])
     func detectsFromTheName(name: String, family: ControllerFamily) {

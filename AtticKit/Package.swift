@@ -15,14 +15,14 @@ let package = Package(
         .library(name: "AtticScraping", targets: ["AtticScraping"])
     ],
     dependencies: [
-        .package(url: "https://github.com/matguitarist/PictureKit", from: "0.4.0"),
-        .package(url: "https://github.com/matguitarist/ProcessKit", from: "0.3.0"),
-        .package(url: "https://github.com/matguitarist/ArchiveKit", from: "0.3.1"),
-        .package(url: "https://github.com/matguitarist/DownloadKit", from: "0.4.0"),
-        .package(url: "https://github.com/matguitarist/FileKit", from: "0.4.0"),
-        .package(url: "https://github.com/matguitarist/SteamKit", from: "0.2.0"),
-        .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0"),
-        .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.8.0")
+        .package(url: "https://github.com/matguitarist/PictureKit", from: "0.5.0"),
+        .package(url: "https://github.com/matguitarist/ProcessKit", from: "0.5.0"),
+        .package(url: "https://github.com/matguitarist/ArchiveKit", from: "0.4.0"),
+        .package(url: "https://github.com/matguitarist/DownloadKit", from: "0.5.0"),
+        .package(url: "https://github.com/matguitarist/FileKit", from: "0.5.0"),
+        .package(url: "https://github.com/matguitarist/SteamKit", from: "0.4.0"),
+        .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.3.0"),
+        .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.9.0")
     ],
     targets: [
         .target(name: "AtticModels", dependencies: [.product(name: "AchievementsKit", package: "AchievementsKit"),

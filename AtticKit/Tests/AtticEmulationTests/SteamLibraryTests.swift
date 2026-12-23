@@ -58,7 +58,7 @@ struct SteamLibraryTests {
         let folder = library.appending(path: "steamapps/common/\(name)", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         if macApp {
-            try FileManager.default.createDirectory(at: folder.appending(path: "\(name).app/Contents"), withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: folder.appending(path: "\(name).app/Contents/MacOS"), withIntermediateDirectories: true)
         } else {
             try write(folder.appending(path: "\(name).exe"), "MZ")
         }

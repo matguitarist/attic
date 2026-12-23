@@ -14,28 +14,28 @@ packages:
     exactVersion: 2.10.0
   PictureKit:
     url: https://github.com/matguitarist/PictureKit
-    from: 0.4.0
+    from: 0.5.0
   ProcessKit:
     url: https://github.com/matguitarist/ProcessKit
-    from: 0.3.0
+    from: 0.5.0
   ArchiveKit:
     url: https://github.com/matguitarist/ArchiveKit
-    from: 0.3.1
+    from: 0.4.0
   DownloadKit:
     url: https://github.com/matguitarist/DownloadKit
-    from: 0.4.0
+    from: 0.5.0
   FileKit:
     url: https://github.com/matguitarist/FileKit
-    from: 0.4.0
+    from: 0.5.0
   AchievementsKit:
     url: https://github.com/matguitarist/AchievementsKit
-    from: 0.2.0
+    from: 0.3.0
   SteamKit:
     url: https://github.com/matguitarist/SteamKit
-    from: 0.2.0
+    from: 0.4.0
   ControllerKit:
     url: https://github.com/matguitarist/ControllerKit
-    from: 0.8.0
+    from: 0.9.0
 
 targets:
   Attic:
