@@ -236,7 +236,7 @@ extension ArcadeVerifier {
             throw RebuildError.zipFailed
         }
         if manager.fileExists(atPath: rebuild.zip.path) {
-            try manager.trashItem(at: rebuild.zip, resultingItemURL: nil)
+            try Trash.move(rebuild.zip)
         }
         try manager.moveItem(at: written, to: rebuild.zip)
     }

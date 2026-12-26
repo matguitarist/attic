@@ -56,13 +56,13 @@ extension ToolsCoordinator {
         let files = FrontEndMedia.files(ofGame: game.rom)
         let size = files.reduce(Int64(0)) { $0 + FrontEndMedia.bytes(under: $1) }
         var moved = false
-        for file in files where (try? manager.trashItem(at: file, resultingItemURL: nil)) != nil { moved = true }
+        for file in files where (try? Trash.move(file)) != nil { moved = true }
         guard moved else { return nil }
         for kind in MediaKind.allCases {
             let base = MediaFolder.baseURL(forSystemFolder: game.systemFolder, romRelativePath: game.relativePath, kind: kind)
             for file in MediaFolder.existingFiles(base: base) + [base.appendingPathExtension("pdf")]
             where manager.fileExists(atPath: file.path) {
-                try? manager.trashItem(at: file, resultingItemURL: nil)
+                try? Trash.move(file)
                 PictureCache.shared.forget(file)
             }
         }

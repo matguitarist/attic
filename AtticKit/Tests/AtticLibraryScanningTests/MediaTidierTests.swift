@@ -291,7 +291,7 @@ struct MediaTidierTests {
         try png(colourType: 6).write(to: media.appending(path: "snes/2dboxes/Other.png"))
         let plan = MediaTidier.plan(romsRoots: [roms])
         #expect(plan.compress.map(\.lastPathComponent).sorted() == ["Game.png", "Other.png"])
-        #expect(MediaTidier.apply(plan) == 0)
+        #expect(MediaTidier.apply(plan).compressed == 0)
         #expect(exists(media.appending(path: "snes/2dboxes/Game.png")))
         #expect(MediaTidier.plan(romsRoots: [roms]).compress.isEmpty)
     }

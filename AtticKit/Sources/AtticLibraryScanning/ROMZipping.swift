@@ -83,7 +83,7 @@ public enum ROMZipping {
             setxattr(rom.path, checkedAttribute, "1", 1, 0, 0)
             return nil
         }
-        try? fileManager.trashItem(at: rom, resultingItemURL: nil)
+        try? Trash.move(rom)
         ReplacedGameFile.repoint(in: folder, from: rom.lastPathComponent, to: destination.lastPathComponent)
         return destination
     }

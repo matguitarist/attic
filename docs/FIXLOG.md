@@ -1,5 +1,12 @@
 # Fix log
 
+## 2026-12-25 Tidy Up sometimes left a folder behind, without a word
+
+Symptom: `MediaTidierTests` failed now and then (6 runs in 130), a different test each time: a folder, a gamelist or a replaced picture that should have gone to the Trash was still there. In the app, Tidy Up would have ended as if all had gone well.
+Cause: when two threads make a process's first moves to the Trash at the same moment, macOS refuses one of them (`NSCocoaErrorDomain 512`, underlying `dirNFErr -120`), though the file is there. A small program showed it on two disks; with the moves one at a time it never happened. `try?` hid the error.
+Fix: `Trash.move` lets one move through at a time, and all of Attic uses it. `MediaTidier.apply` returns what the Trash refused (`Result.leftBehind`), and Tidy Up says how many items stayed. PictureKit still calls `trashItem` itself; that is for the kit to fix.
+Rule: Move files to the Trash through one function that takes turns, never with `trashItem` straight from several threads; and when a cleanup can't remove something, say so instead of dropping the error.
+
 ## 2026-11-18 Importing one system's folder from RetroBat brought nothing
 
 Symptom: Import from Another Front-End on /Volumes/RetroBat/roms/wiiware showed WiiWare unticked, "Nothing to add" and a greyed-out Import, though its gamelist names 299 games; the whole roms folder worked.

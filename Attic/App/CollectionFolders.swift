@@ -52,7 +52,7 @@ enum CollectionFolders {
         defer { cachedFolders = nil }
         UserDefaults.standard.set(Array(deletedIDs.union([collection.collectionID])).map(\.uuidString), forKey: deletedIDsKey)
         guard let folder = foldersByID(in: root)[collection.collectionID] else { return }
-        try? FileManager.default.trashItem(at: folder, resultingItemURL: nil)
+        try? Trash.move(folder)
     }
 
     /// Loads the collection folders in `root` the library doesn't have:
@@ -197,7 +197,7 @@ enum CollectionFolders {
         panel.begin { response in
             guard response == .OK, let destination = panel.url else { return }
             if FileManager.default.fileExists(atPath: destination.path) {
-                try? FileManager.default.trashItem(at: destination, resultingItemURL: nil)
+                try? Trash.move(destination)
             }
             try? FileManager.default.copyItem(at: source, to: destination)
         }
@@ -234,7 +234,7 @@ enum CollectionFolders {
     static func setImage(_ source: URL?, as name: String, for collection: GameCollection, root: URL) {
         save([collection], root: root)
         let folder = folder(for: collection, root: root, existing: foldersByID(in: root))
-        if let old = image(named: name, in: folder) { try? FileManager.default.trashItem(at: old, resultingItemURL: nil) }
+        if let old = image(named: name, in: folder) { try? Trash.move(old) }
         guard let source else { return }
         let accessing = source.startAccessingSecurityScopedResource()
         defer { if accessing { source.stopAccessingSecurityScopedResource() } }

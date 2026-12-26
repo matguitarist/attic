@@ -150,7 +150,7 @@ struct GameMediaSection: View {
                 let destination = base(kind).appendingPathExtension("pdf")
                 try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
                 if FileManager.default.fileExists(atPath: destination.path) {
-                    try FileManager.default.trashItem(at: destination, resultingItemURL: nil)
+                    try Trash.move(destination)
                 }
                 try FileManager.default.copyItem(at: source, to: destination)
                 stored = destination
@@ -176,7 +176,7 @@ struct GameMediaSection: View {
     }
 
     private func remove(_ kind: MediaKind, at url: URL) {
-        try? FileManager.default.trashItem(at: url, resultingItemURL: nil)
+        try? Trash.move(url)
         PictureCache.shared.forget(url)
         switch kind {
         case .covers where game.coverArtPath == url.path:

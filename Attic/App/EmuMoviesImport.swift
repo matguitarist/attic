@@ -340,7 +340,7 @@ extension ToolsCoordinator {
                         let destination = Self.manualURL(game)
                         let download = cache.appending(path: UUID().uuidString + ".pdf")
                         try await server.download(job.folder + file.name, to: download, progress: progress)
-                        try? FileManager.default.trashItem(at: destination, resultingItemURL: nil)
+                        try? Trash.move(destination)
                         try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
                         try FileManager.default.moveItem(at: download, to: destination)
                         stored.append(destination)
@@ -354,7 +354,7 @@ extension ToolsCoordinator {
                             kept += 1
                             break
                         }
-                        for old in MediaFolder.existingFiles(base: base) { try? FileManager.default.trashItem(at: old, resultingItemURL: nil) }
+                        for old in MediaFolder.existingFiles(base: base) { try? Trash.move(old) }
                         try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
                         try FileManager.default.moveItem(at: download, to: destination)
                         stored.append(destination)

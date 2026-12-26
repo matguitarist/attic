@@ -1,4 +1,5 @@
 import SwiftUI
+import AtticLibraryScanning
 import UniformTypeIdentifiers
 import AtticModels
 import AtticEmulation
@@ -310,7 +311,7 @@ struct VerifyReportView: View {
         for file in existing where !ArcadeVerifier.isArcadeZip(file) {
             let names = Self.datNames(in: file)
             if !names.isEmpty, names.allSatisfy(newNames.contains) {
-                try? manager.trashItem(at: file, resultingItemURL: nil)
+                try? Trash.move(file)
             }
         }
         for url in added {

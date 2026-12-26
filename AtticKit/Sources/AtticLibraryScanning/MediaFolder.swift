@@ -174,7 +174,7 @@ public enum MediaFolder {
     public static func setSystemArt(_ art: SystemArt, to picture: URL?, forSystemFolder systemFolder: URL) throws -> URL? {
         let base = root(forSystemFolder: systemFolder).appending(path: art.rawValue)
         for existing in existingFiles(base: base) where existing != picture {
-            try? FileManager.default.trashItem(at: existing, resultingItemURL: nil)
+            try? Trash.move(existing)
         }
         guard let picture else { return nil }
         guard base.appendingPathExtension(picture.pathExtension.lowercased()) != picture else { return picture }
@@ -210,7 +210,7 @@ public enum MediaFolder {
         }
         try FileManager.default.createDirectory(at: base.deletingLastPathComponent(), withIntermediateDirectories: true)
         for existing in existingFiles(base: base) {
-            try? FileManager.default.trashItem(at: existing, resultingItemURL: nil)
+            try? Trash.move(existing)
         }
         let ext = fileExtension.isEmpty ? (kind == .videos ? "mp4" : "png") : fileExtension.lowercased()
         let destination = base.appendingPathExtension(ext)

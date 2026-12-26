@@ -346,7 +346,7 @@ struct MediaHealthView: View {
     }
 
     private func trash(_ files: [URL]) {
-        for file in files { try? FileManager.default.trashItem(at: file, resultingItemURL: nil) }
+        for file in files { try? Trash.move(file) }
         checks += 1
     }
 }
