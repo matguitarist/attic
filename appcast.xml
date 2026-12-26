@@ -3,6 +3,17 @@
     <channel>
         <title>Attic</title>
         <item>
+            <title>2.19.2</title>
+            <pubDate>Sat, 26 Dec 2026 09:13:28 -0500</pubDate>
+            <sparkle:version>69</sparkle:version>
+            <sparkle:shortVersionString>2.19.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[- Tidy Up no longer leaves folders behind now and then, and tells you if the Trash refuses something.
+- Replaced pictures, shrunk manuals and old save backups reliably reach the Trash.
+]]></description>
+            <enclosure url="https://github.com/matguitarist/attic/releases/download/v2.19.2/Attic-2.19.2.zip" length="28488801" type="application/octet-stream" sparkle:edSignature="pVNAag148RYbmbNqOYhl6WcYJCOmFa2hm/C/Q+LB3WFImqlGNLhJ88dl2vKSecVfKNT0yc+xw3jEyAVp7c2yBQ=="/>
+        </item>
+        <item>
             <title>2.19.1</title>
             <pubDate>Wed, 23 Dec 2026 10:33:04 -0500</pubDate>
             <sparkle:version>68</sparkle:version>
