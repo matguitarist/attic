@@ -22,9 +22,11 @@ struct TrashTests {
         for sources in ["Attic", "AtticKit/Sources"] {
             let files = FileManager.default.enumerator(at: root.appending(path: sources), includingPropertiesForKeys: nil)
             while let file = files?.nextObject() as? URL {
-                guard file.pathExtension == "swift", file.lastPathComponent != "Trash.swift" else { continue }
+                guard file.pathExtension == "swift" else { continue }
                 seen += 1
-                if try String(contentsOf: file, encoding: .utf8).contains("trashItem(") { strays.append(file.lastPathComponent) }
+                let text = try String(contentsOf: file, encoding: .utf8)
+                // ArchiveKit's own `.trash` doesn't take turns either.
+                if text.contains("trashItem(") || text.contains("Disposal = .trash") { strays.append(file.lastPathComponent) }
             }
         }
         #expect(seen > 100)
