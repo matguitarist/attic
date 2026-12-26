@@ -217,7 +217,7 @@ extension ToolsCoordinator {
                 // A manual replaced goes to the Trash too, like the rest.
                 let manual = MediaFolder.baseURL(forSystemFolder: game.systemFolder, romRelativePath: game.relativePath, kind: .manuals)
                     .appendingPathExtension("pdf")
-                try? FileManager.default.trashItem(at: manual, resultingItemURL: nil)
+                try? Trash.move(manual)
             }
             // Covers are kept as HEIC when that's smaller.
             guard let url = try? MediaFolder.store(data, fileExtension: source.pathExtension.lowercased(),

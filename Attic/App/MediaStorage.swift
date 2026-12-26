@@ -118,7 +118,7 @@ enum AppSupportMediaMigration {
         try? context.save()
         // What's left belonged to no game in the library.
         for folder in existing {
-            try? fileManager.trashItem(at: folder, resultingItemURL: nil)
+            try? Trash.move(folder)
         }
     }
 

@@ -109,9 +109,8 @@ public enum CHDConversion {
         } catch {
             return false
         }
-        let fileManager = FileManager.default
         for file in candidate.files {
-            try? fileManager.trashItem(at: file, resultingItemURL: nil)
+            try? Trash.move(file)
         }
         ReplacedGameFile.repoint(in: candidate.source.deletingLastPathComponent(), from: candidate.source.lastPathComponent, to: candidate.destination.lastPathComponent)
         return true
@@ -128,7 +127,7 @@ public enum CHDConversion {
               !fileManager.fileExists(atPath: output.path),
               (try? CHD.extractSync(chd, to: output, chdman: chdman)) != nil else { return false }
         let folder = chd.deletingLastPathComponent()
-        try? fileManager.trashItem(at: chd, resultingItemURL: nil)
+        try? Trash.move(chd)
         ReplacedGameFile.repoint(in: folder, from: chd.lastPathComponent, to: output.lastPathComponent)
         return true
     }

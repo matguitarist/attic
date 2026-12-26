@@ -103,10 +103,14 @@ final class ToolsCoordinator {
         let progress = { @Sendable (value: Double) -> Void in
             Task { @MainActor in self.activity?.fraction = value }
         }
-        _ = await Task.detached(priority: .userInitiated) { MediaTidier.apply(plan, progress: progress) }.value
+        let result = await Task.detached(priority: .userInitiated) { MediaTidier.apply(plan, progress: progress) }.value
         // Media and gamelists moved: the library picks up their new places.
         await scanCoordinator.scan(romsRootURLs: romsRoots)
         activity = nil
+        if !result.leftBehind.isEmpty {
+            outcome = Outcome(title: String(localized: "Tidy Up"),
+                              message: String(localized: "\(result.leftBehind.count) items couldn't be moved to the Trash and are still where they were."))
+        }
     }
 
     /// Looks for multi-disc games without a playlist, and playlists that
@@ -394,7 +398,7 @@ final class ToolsCoordinator {
                 // An older version's list goes, so it isn't read instead.
                 let older = ((try? FileManager.default.contentsOfDirectory(at: datsFolder, includingPropertiesForKeys: nil)) ?? [])
                     .filter { $0.lastPathComponent != asset.name && ArcadeVerifier.isArcadeZip($0) }
-                for file in older { try? FileManager.default.trashItem(at: file, resultingItemURL: nil) }
+                for file in older { try? Trash.move(file) }
             }
             saved = true
         } catch {

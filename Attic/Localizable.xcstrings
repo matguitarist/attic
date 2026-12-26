@@ -1867,6 +1867,46 @@
         }
       }
     },
+    "%lld items couldn't be moved to the Trash and are still where they were.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item couldn't be moved to the Trash and is still where it was."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items couldn't be moved to the Trash and are still where they were."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld élément n’a pas pu être mis à la corbeille et se trouve toujours au même endroit."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld éléments n’ont pas pu être mis à la corbeille et se trouvent toujours au même endroit."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld items, %@.": {
       "localizations": {
         "en": {

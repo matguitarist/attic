@@ -249,7 +249,7 @@ enum CustomCoverArt {
     static func remove(for game: Game) {
         let base = MediaFolder.baseURL(forSystemFolder: game.systemFolderURL, romRelativePath: game.romRelativePath, kind: .covers)
         for file in MediaFolder.existingFiles(base: base) {
-            try? FileManager.default.trashItem(at: file, resultingItemURL: nil)
+            try? Trash.move(file)
             PictureCache.shared.forget(file)
         }
     }

@@ -151,11 +151,19 @@ public enum MediaTidier {
         return plan
     }
 
-    /// Carries out `plan`, reporting progress from 0 to 1. Returns how
-    /// many covers were compressed.
+    /// What `apply` did.
+    public struct Result: Sendable, Equatable {
+        /// How many covers were compressed.
+        public var compressed = 0
+        /// What the Trash refused, still where it was.
+        public var leftBehind: [URL] = []
+    }
+
+    /// Carries out `plan`, reporting progress from 0 to 1.
     @discardableResult
-    public static func apply(_ plan: MediaTidyPlan, progress: (Double) -> Void = { _ in }) -> Int {
+    public static func apply(_ plan: MediaTidyPlan, progress: (Double) -> Void = { _ in }) -> Result {
         let fileManager = FileManager.default
+        var result = Result()
         let total = Double(max(plan.operationCount, 1))
         var done = 0.0
         // In whole percents, so a long run doesn't flood the caller.
@@ -175,32 +183,32 @@ public enum MediaTidier {
             // The original goes to the Trash, and comes back if the new
             // one can't be written.
             if let text = try? String(contentsOf: fix.from, encoding: .utf8) {
-                var trashed: NSURL?
                 try? fileManager.createDirectory(at: fix.to.deletingLastPathComponent(), withIntermediateDirectories: true)
-                if (try? fileManager.trashItem(at: fix.from, resultingItemURL: &trashed)) != nil,
-                   (try? cleanedGamelist(text, systemFolder: fix.systemFolder).write(to: fix.to, atomically: true, encoding: .utf8)) == nil,
-                   let trashed = trashed as URL? {
-                    try? fileManager.moveItem(at: trashed, to: fix.from)
+                if let trashed = try? Trash.moveKeepingTrack(of: fix.from) {
+                    if (try? cleanedGamelist(text, systemFolder: fix.systemFolder).write(to: fix.to, atomically: true, encoding: .utf8)) == nil {
+                        try? fileManager.moveItem(at: trashed, to: fix.from)
+                    }
+                } else {
+                    result.leftBehind.append(fix.from)
                 }
             }
             step()
         }
         for url in plan.trash {
             if fileManager.fileExists(atPath: url.path) {
-                try? fileManager.trashItem(at: url, resultingItemURL: nil)
+                do { try Trash.move(url) } catch { result.leftBehind.append(url) }
             }
             step()
         }
-        var compressed = 0
         for url in plan.compress {
-            if PictureFile.compress(url, to: .artwork, original: .trash) != nil { compressed += 1 }
+            if PictureFile.compress(url, to: .artwork, original: .trash) != nil { result.compressed += 1 }
             step()
         }
         for url in plan.manuals {
             shrinkManual(url)
             step()
         }
-        return compressed
+        return result
     }
 
     // MARK: - Planning

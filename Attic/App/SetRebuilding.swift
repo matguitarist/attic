@@ -1,4 +1,5 @@
 import Foundation
+import AtticLibraryScanning
 import AtticModels
 import AtticEmulation
 
@@ -60,14 +61,14 @@ extension ToolsCoordinator {
             // Leftovers only once every set came out whole.
             if trashingLeftovers, failed.isEmpty {
                 let manager = FileManager.default
-                for file in report.plan.leftovers { try? manager.trashItem(at: file, resultingItemURL: nil) }
+                for file in report.plan.leftovers { try? Trash.move(file) }
                 // The folders they leave empty.
                 let folders = Set(report.plan.leftovers.map { $0.deletingLastPathComponent() })
                     .filter { $0.standardizedFileURL != report.folder.standardizedFileURL }
                     .sorted { $0.pathComponents.count > $1.pathComponents.count }
                 for folder in folders {
                     let left = (try? manager.contentsOfDirectory(atPath: folder.path))?.filter { $0 != ".DS_Store" } ?? ["?"]
-                    if left.isEmpty { try? manager.trashItem(at: folder, resultingItemURL: nil) }
+                    if left.isEmpty { try? Trash.move(folder) }
                 }
             }
             progress(1, "")
