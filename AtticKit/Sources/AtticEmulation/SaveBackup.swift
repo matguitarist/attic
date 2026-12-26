@@ -1,5 +1,6 @@
 import Foundation
 import ArchiveKit
+import AtticLibraryScanning
 import AtticModels
 
 /// A zip of what can't be downloaded again: saves, save states,
@@ -17,7 +18,7 @@ public enum SaveBackup {
     /// newest `keptCount` backups, the others going to `disposal` (the
     /// Trash). Returns the zip.
     public static func create(from emulationRoot: URL, to destination: URL, date: Date = .now,
-                              disposal: Disposal = .trash) async throws -> URL {
+                              disposal: Disposal = .custom { try Trash.move($0) }) async throws -> URL {
         let folders = folderNames.filter { FileManager.default.fileExists(atPath: emulationRoot.appending(path: $0).path) }
         guard !folders.isEmpty else { throw BackupError.nothingToBackUp }
         let backups = BackupFolder(root: destination, disposal: disposal)

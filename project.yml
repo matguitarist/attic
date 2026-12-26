@@ -14,7 +14,7 @@ packages:
     exactVersion: 2.10.0
   PictureKit:
     url: https://github.com/matguitarist/PictureKit
-    from: 0.5.0
+    from: 0.5.1
   ProcessKit:
     url: https://github.com/matguitarist/ProcessKit
     from: 0.5.0

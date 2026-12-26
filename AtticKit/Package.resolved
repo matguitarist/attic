@@ -1,5 +1,5 @@
 {
-  "originHash" : "f9c7edfb1f7bc93694dcc4a593f040993f78ebbe21631257f83d9694556e0724",
+  "originHash" : "9b73e21a44a381b4fb58234660d4514f46901653759f629b2ad4e3f6a46c9044",
   "pins" : [
     {
       "identity" : "achievementskit",
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/PictureKit",
       "state" : {
-        "revision" : "6cef90aafa7c3b42b9bb5366b54e5056e3a38a43",
-        "version" : "0.5.0"
+        "revision" : "124c9e3f3d0be8bdaf92a0152ce60b78b174248a",
+        "version" : "0.5.1"
       }
     },
     {
@@ -62,6 +62,15 @@
       "state" : {
         "revision" : "5e7b56d8e899a3b6b9133a3e38144d52eac27f44",
         "version" : "0.5.0"
+      }
+    },
+    {
+      "identity" : "sparkle",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sparkle-project/Sparkle",
+      "state" : {
+        "revision" : "eef1a539a373c1f1a320624b1130fc5de7b2e100",
+        "version" : "2.10.0"
       }
     },
     {
